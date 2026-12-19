@@ -1,0 +1,38 @@
+name: Compilar o mod (.jar)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compilar
+        run: |
+          G=$(find . -name gradlew -not -path './.git/*' | head -n 1)
+          if [ -z "$G" ]; then
+            echo "ERRO: o arquivo gradlew nao esta no repositorio. Envie gradlew, gradlew.bat e a pasta gradle."
+            ls -R | head -50
+            exit 1
+          fi
+          DIR=$(dirname "$G")
+          echo "Pasta do projeto: $DIR"
+          cd "$DIR"
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+          mkdir -p "$GITHUB_WORKSPACE/jar-final"
+          cp build/libs/*.jar "$GITHUB_WORKSPACE/jar-final/"
+
+      - name: Guardar o .jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: your-bound-jar
+          path: jar-final/*.jar
