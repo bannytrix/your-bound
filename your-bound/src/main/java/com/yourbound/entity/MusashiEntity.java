@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -57,8 +58,9 @@ public class MusashiEntity extends Monster {
     public static final int FAN = 7;
     public static final int IAI = 8;
     public static final int ENRAGE = 9;
+    public static final int INTRO = 10;
     /** Duracao total (em ticks) de cada ataque, incluindo a recuperacao. */
-    public static final int[] DURATION = {0, 26, 58, 46, 40, 40, 56, 60, 82, 50};
+    public static final int[] DURATION = {0, 26, 58, 46, 40, 40, 56, 60, 82, 50, 60};
 
     private static final EntityDataAccessor<Integer> DATA_ATTACK =
             SynchedEntityData.defineId(MusashiEntity.class, EntityDataSerializers.INT);
@@ -98,7 +100,7 @@ public class MusashiEntity extends Monster {
                 .add(Attributes.ATTACK_DAMAGE, 8.0D)
                 .add(Attributes.FOLLOW_RANGE, 48.0D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.6D)
-                .add(Attributes.ARMOR, 4.0D);
+                .add(Attributes.ARMOR, 6.0D);
     }
 
     @Override
@@ -240,6 +242,20 @@ public class MusashiEntity extends Monster {
     public void setCustomName(@Nullable Component name) {
         super.setCustomName(name);
         this.bossEvent.setName(this.getDisplayName());
+    }
+
+    /** Chamado pelo ritual de invocacao: ele surge parado, fala e so entao luta. */
+    public void startIntro() {
+        this.cooldown = 30;
+        startAttack(INTRO);
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (!this.level().isClientSide && getAttack() == INTRO && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return false;
+        }
+        return super.hurt(source, amount);
     }
 
     @Override
@@ -420,6 +436,16 @@ public class MusashiEntity extends Monster {
                 }
                 if (t <= 20) face(target, 20.0F);
                 if (t == 18) roar();
+            }
+            case INTRO -> {
+                if (t == 0) playSound(SoundEvents.ARMOR_EQUIP_IRON, 1.0F, 0.6F);
+                if (t <= 24) face(target, 8.0F);
+                if (t == 14) BossDialogue.say(this, "dialogue.your_bound.musashi.intro" + (1 + this.random.nextInt(3)));
+                if (t == 40) {
+                    Vec3 look = Vec3.directionFromRotation(0.0F, getYRot());
+                    arc(position().add(0.0D, 1.0D, 0.0D), look, -35.0D, 2.6D, 150.0D, 13, dust());
+                    playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.0F, 0.6F);
+                }
             }
             default -> { }
         }

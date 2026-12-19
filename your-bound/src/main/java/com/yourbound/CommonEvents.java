@@ -3,6 +3,7 @@ package com.yourbound;
 import com.yourbound.entity.HarutaEntity;
 import com.yourbound.entity.LivingSwordEntity;
 import com.yourbound.registry.ModEffects;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -15,6 +16,10 @@ public class CommonEvents {
     public static void onHurt(LivingHurtEvent event) {
         LivingEntity victim = event.getEntity();
         if (!victim.hasEffect(ModEffects.JAW_BROKEN.get())) {
+            return;
+        }
+        if (event.getSource().is(DamageTypeTags.IS_FALL)) {
+            event.setCanceled(true);   // o quebra-queixo lanca para o alto, mas a queda nao machuca
             return;
         }
         if (event.getSource().getEntity() instanceof HarutaEntity

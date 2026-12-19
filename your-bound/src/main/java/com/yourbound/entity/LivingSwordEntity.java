@@ -450,6 +450,7 @@ public class LivingSwordEntity extends Entity {
         }
         v.setDeltaMovement(v.getDeltaMovement().add(0.0D, 1.0D, 0.0D));
         v.hurtMarked = true;
+        v.fallDistance = 0.0F;
         v.addEffect(new MobEffectInstance(ModEffects.JAW_BROKEN.get(), 160, 0));
         v.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 220, 0));
         v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));

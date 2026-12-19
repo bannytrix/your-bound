@@ -57,7 +57,7 @@ public class OkitaModel extends PlayerModel<OkitaEntity> {
     private static final Pose STG    = p(-15, -5, 0,    -15, 5, 0,     -70, 0, 0,      0, -8, 8);     // tonta
     private static final Pose EU     = p(-150, 20, 0,   -150, -20, 0,  80, 0, 0,       0, -10, 10);  // poder
 
-    private static final Key[][] TIMELINES = new Key[8][];
+    private static final Key[][] TIMELINES = new Key[9][];
 
     static {
         TIMELINES[OkitaEntity.THRUST] = new Key[]{k(0, READY), k(6, PULL), k(11, PULL), k(12, THR), k(14, PULL2),
@@ -72,6 +72,7 @@ public class OkitaModel extends PlayerModel<OkitaEntity> {
                 k(37, THR), k(39, PULL2), k(40, THR), k(48, THR), k(64, READY)};
         TIMELINES[OkitaEntity.DODGE] = new Key[]{k(0, READY), k(3, DDG), k(7, DDG), k(10, READY)};
         TIMELINES[OkitaEntity.STAGGER] = new Key[]{k(0, READY), k(5, STG), k(30, STG), k(36, READY)};
+        TIMELINES[OkitaEntity.INTRO] = new Key[]{k(0, READY), k(8, EU), k(26, EU), k(34, CROUCH), k(40, CROUCH), k(48, READY), k(50, READY)};
         TIMELINES[OkitaEntity.POWERUP] = new Key[]{k(0, READY), k(10, EU), k(22, EU), k(40, READY)};
     }
 

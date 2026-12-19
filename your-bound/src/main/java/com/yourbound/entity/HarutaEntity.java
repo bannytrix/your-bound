@@ -55,7 +55,8 @@ public class HarutaEntity extends Monster {
     public static final int CALL = 5;
     public static final int ULT = 6;
     public static final int MIRACLE = 7;
-    public static final int[] DURATION = {0, 34, 44, 30, 40, 24, 52, 56};
+    public static final int INTRO = 8;
+    public static final int[] DURATION = {0, 34, 44, 30, 40, 24, 52, 56, 50};
     public static final int MAX_MIRACLES = 6;
 
     private static final EntityDataAccessor<Integer> DATA_ATTACK =
@@ -97,7 +98,8 @@ public class HarutaEntity extends Monster {
                 .add(Attributes.MOVEMENT_SPEED, 0.32D)
                 .add(Attributes.ATTACK_DAMAGE, 5.0D)
                 .add(Attributes.FOLLOW_RANGE, 48.0D)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.2D);
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.2D)
+                .add(Attributes.ARMOR, 2.0D);
     }
 
     @Override
@@ -181,7 +183,7 @@ public class HarutaEntity extends Monster {
         if (this.level().isClientSide) {
             return super.hurt(source, amount);
         }
-        if (getAttack() == MIRACLE) {
+        if (getAttack() == MIRACLE || getAttack() == INTRO) {
             return false;
         }
         if (isAlive() && amount > 0.0F && getHealth() - amount <= 0.0F && this.miraclesUsed < MAX_MIRACLES
@@ -396,6 +398,12 @@ public class HarutaEntity extends Monster {
 
     // ------------------------------------------------------------------ IA de combate
 
+    /** Chamado pelo ritual de invocacao. */
+    public void startIntro() {
+        this.cooldown = 20;
+        startAttack(INTRO);
+    }
+
     private void startAttack(int id) {
         this.lastAttack = id;
         this.animTicks = 0;
@@ -455,7 +463,7 @@ public class HarutaEntity extends Monster {
 
     private void runAttack(int atk, @Nullable LivingEntity target) {
         int t = this.animTicks;
-        if (atk != MIRACLE) {
+        if (atk != MIRACLE && atk != INTRO) {
             attackFx();
         }
         switch (atk) {
@@ -502,6 +510,14 @@ public class HarutaEntity extends Monster {
             }
             case ULT -> ultimate(t, target);
             case MIRACLE -> miracleTick(t);
+            case INTRO -> {
+                if (t == 0) playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.5F, 1.4F);
+                if (t <= 30) face(target, 20.0F);
+                if (t == 10) BossDialogue.say(this, "dialogue.your_bound.haruta_shigemo.intro" + (1 + this.random.nextInt(3)));
+                if (t == 14 && this.level() instanceof ServerLevel sl) {
+                    sl.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, getX(), getY() + 1.2D, getZ(), 25, 0.6D, 1.0D, 0.6D, 0.3D);
+                }
+            }
             default -> { }
         }
         this.getNavigation().stop();

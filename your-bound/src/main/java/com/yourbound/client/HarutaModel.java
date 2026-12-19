@@ -63,7 +63,9 @@ public class HarutaModel extends PlayerModel<HarutaEntity> {
     private static final Pose MIRD   = p(-5, 10, 0,     -5, -10, 0,    0, 0, 0,       0, -28, -28);  // milagre: caido
     private static final Pose MIRU   = p(-170, 15, 15,  -170, -15, -15, 0, 0, 0,      0, -10, 10);   // milagre: braços para o alto
 
-    private static final Key[][] TIMELINES = new Key[8][];
+    private static final Pose SHRUG = p(-25, 55, 25, -25, -55, -25, 0, 0, 0, 0, -14, 14);    // debochado: bracos abertos
+
+    private static final Key[][] TIMELINES = new Key[9][];
 
     static {
         TIMELINES[HarutaEntity.STAB] = new Key[]{k(0, RS), k(6, PULL), k(11, PULL), k(12, THR), k(15, PULL), k(17, PULL),
@@ -75,6 +77,7 @@ public class HarutaModel extends PlayerModel<HarutaEntity> {
                 k(16, CROSS), k(20, CROSS), k(23, GUARD), k(26, HOOKW), k(29, HOOK), k(33, HOOK), k(40, RN)};
         TIMELINES[HarutaEntity.CALL] = new Key[]{k(0, RN), k(5, CALLR), k(18, CALLR), k(24, RS)};
         TIMELINES[HarutaEntity.ULT] = new Key[]{k(0, RN), k(8, ULTP), k(44, ULTP), k(52, RN)};
+        TIMELINES[HarutaEntity.INTRO] = new Key[]{k(0, RS), k(10, SHRUG), k(34, SHRUG), k(44, RS), k(50, RS)};
         TIMELINES[HarutaEntity.MIRACLE] = new Key[]{k(0, RN), k(6, MIRD), k(20, MIRD), k(30, MIRU), k(46, MIRU), k(56, RN)};
     }
 

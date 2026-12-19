@@ -53,7 +53,8 @@ public class OkitaEntity extends Monster {
     public static final int DODGE = 5;
     public static final int STAGGER = 6;
     public static final int POWERUP = 7;
-    public static final int[] DURATION = {0, 40, 44, 36, 64, 10, 36, 40};
+    public static final int INTRO = 8;
+    public static final int[] DURATION = {0, 40, 44, 36, 64, 10, 36, 40, 50};
 
     private static final EntityDataAccessor<Integer> DATA_ATTACK =
             SynchedEntityData.defineId(OkitaEntity.class, EntityDataSerializers.INT);
@@ -92,7 +93,7 @@ public class OkitaEntity extends Monster {
                 .add(Attributes.ATTACK_DAMAGE, 5.0D)
                 .add(Attributes.FOLLOW_RANGE, 48.0D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.3D)
-                .add(Attributes.ARMOR, 2.0D);
+                .add(Attributes.ARMOR, 4.0D);
     }
 
     @Override
@@ -179,11 +180,11 @@ public class OkitaEntity extends Monster {
     public boolean hurt(DamageSource source, float amount) {
         if (!this.level().isClientSide && isAlive()) {
             int atk = getAttack();
-            if (atk == DODGE) {
+            if (atk == DODGE || atk == INTRO) {
                 return false;
             }
             if (atk == NONE && this.dodgeCooldown <= 0 && source.getEntity() != null
-                    && this.random.nextFloat() < (isEnraged() ? 0.34F : 0.25F)) {
+                    && this.random.nextFloat() < (isEnraged() ? 0.40F : 0.30F)) {
                 dodge(source.getEntity());
                 return false;
             }
@@ -329,6 +330,12 @@ public class OkitaEntity extends Monster {
 
     // ------------------------------------------------------------------ IA de combate
 
+    /** Chamado pelo ritual de invocacao. */
+    public void startIntro() {
+        this.cooldown = 20;
+        startAttack(INTRO);
+    }
+
     private void startAttack(int id) {
         this.lastAttack = id;
         this.dashPhase = 0;
@@ -426,6 +433,15 @@ public class OkitaEntity extends Monster {
                     Vec3 look = Vec3.directionFromRotation(0.0F, getYRot());
                     arc(position().add(0.0D, 0.6D, 0.0D), look, 0.0D, 3.0D, 330.0D, 32, DUST_PINK);
                     playSound(SoundEvents.ENDER_DRAGON_GROWL, 1.2F, 1.8F);
+                }
+            }
+            case INTRO -> {
+                if (t == 0) playSound(SoundEvents.PILLAGER_CELEBRATE, 1.5F, 1.2F);
+                if (t <= 30) face(target, 30.0F);
+                if (t == 6) BossDialogue.say(this, "dialogue.your_bound.okita_souji.intro" + (1 + this.random.nextInt(3)));
+                if (t == 14 && this.level() instanceof ServerLevel sl) {
+                    sl.sendParticles(ParticleTypes.CHERRY_LEAVES, getX(), getY() + 1.0D, getZ(), 70, 1.8D, 1.0D, 1.8D, 0.08D);
+                    sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY() + 1.0D, getZ(), 30, 1.0D, 1.0D, 1.0D, 0.4D);
                 }
             }
             default -> { }

@@ -1,0 +1,96 @@
+package com.yourbound.ritual;
+
+import com.yourbound.YourBound;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
+import net.minecraftforge.event.entity.player.PlayerBrewedPotionEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
+/** Gatilhos dos rituais de invocacao. */
+@Mod.EventBusSubscriber(modid = YourBound.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public class RitualEvents {
+    private static final Set<UUID> EATING_GOLDEN = new HashSet<>();
+
+    /** Musashi: espada de pedra destruida no fogo ou na lava. */
+    @SubscribeEvent
+    public static void onItemGone(EntityLeaveLevelEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel sl) || !(event.getEntity() instanceof ItemEntity item)) {
+            return;
+        }
+        if (!item.getItem().is(Items.STONE_SWORD) || item.getRemovalReason() != Entity.RemovalReason.DISCARDED) {
+            return;
+        }
+        boolean burned = item.isInLava() || item.isOnFire()
+                || sl.getBlockState(item.blockPosition()).is(BlockTags.FIRE)
+                || sl.getBlockState(item.blockPosition()).is(BlockTags.CAMPFIRES);
+        if (!burned) {
+            return;
+        }
+        Player p = sl.getNearestPlayer(item, 48.0D);
+        if (p instanceof ServerPlayer sp) {
+            RitualManager.start(sp, RitualManager.Type.MUSASHI);
+        }
+    }
+
+    /** Okita (1): comer uma maca dourada. */
+    @SubscribeEvent
+    public static void onUseStart(LivingEntityUseItemEvent.Start event) {
+        if (event.getEntity() instanceof ServerPlayer p) {
+            ItemStack s = event.getItem();
+            if (s.is(Items.GOLDEN_APPLE) || s.is(Items.ENCHANTED_GOLDEN_APPLE)) {
+                EATING_GOLDEN.add(p.getUUID());
+            } else {
+                EATING_GOLDEN.remove(p.getUUID());
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onUseStop(LivingEntityUseItemEvent.Stop event) {
+        if (event.getEntity() instanceof ServerPlayer p) {
+            EATING_GOLDEN.remove(p.getUUID());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onUseFinish(LivingEntityUseItemEvent.Finish event) {
+        if (event.getEntity() instanceof ServerPlayer p && EATING_GOLDEN.remove(p.getUUID())) {
+            RitualManager.start(p, RitualManager.Type.OKITA);
+        }
+    }
+
+    /** Okita (2): retirar uma pocao (qualquer uma) do suporte de pocoes. */
+    @SubscribeEvent
+    public static void onBrew(PlayerBrewedPotionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p) {
+            RitualManager.start(p, RitualManager.Type.OKITA);
+        }
+    }
+
+    /** Haruta: sobreviver a uma queda forte com 1,5 coracao ou menos (um "milagre"). */
+    @SubscribeEvent
+    public static void onDamage(LivingDamageEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || !event.getSource().is(DamageTypeTags.IS_FALL)) {
+            return;
+        }
+        float after = p.getHealth() - event.getAmount();
+        if (event.getAmount() >= 6.0F && after > 0.0F && after <= 3.0F) {
+            RitualManager.start(p, RitualManager.Type.HARUTA);
+        }
+    }
+}

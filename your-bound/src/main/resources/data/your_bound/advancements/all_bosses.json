@@ -1,0 +1,58 @@
+{
+  "parent": "your_bound:root",
+  "display": {
+    "icon": {
+      "item": "minecraft:netherite_sword"
+    },
+    "title": {
+      "translate": "advancements.your_bound.master.title"
+    },
+    "description": {
+      "translate": "advancements.your_bound.master.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "musashi": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "your_bound:musashi"
+        }
+      }
+    },
+    "okita": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "your_bound:okita_souji"
+        }
+      }
+    },
+    "haruta": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "your_bound:haruta_shigemo"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "musashi"
+    ],
+    [
+      "okita"
+    ],
+    [
+      "haruta"
+    ]
+  ],
+  "rewards": {
+    "experience": 1000
+  }
+}

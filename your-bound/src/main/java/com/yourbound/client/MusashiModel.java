@@ -64,7 +64,9 @@ public class MusashiModel extends PlayerModel<MusashiEntity> {
     private static final Pose ENU    = p(-150, 20, 0,   -150, -20, 0,  80, 0, 0,       0, -10, 10);  // furia: bracos para cima
     private static final Pose ENR    = p(-100, 40, 30,  -100, -40, -30, 60, 0, 0,      0, -25, 25);  // furia: rugido
 
-    private static final Key[][] TIMELINES = new Key[10][];
+    private static final Pose SHEATH = p(-12, -12, 0, -12, 12, 0, -75, -18, 0, 0, -6, 6);   // calmo, katana abaixada
+
+    private static final Key[][] TIMELINES = new Key[11][];
 
     static {
         TIMELINES[MusashiEntity.SLASH] = new Key[]{k(0, READY), k(6, WUH), k(11, WUH), k(14, CUT), k(18, FOLLOW), k(26, READY)};
@@ -79,6 +81,7 @@ public class MusashiModel extends PlayerModel<MusashiEntity> {
                 k(35, WRL), k(37, WRL), k(40, SEL), k(46, SEL), k(60, READY)};
         TIMELINES[MusashiEntity.IAI] = new Key[]{k(0, READY), k(8, IST), k(38, IST), k(40, IDR), k(46, ISL),
                 k(54, ISL), k(62, IRC), k(82, READY)};
+        TIMELINES[MusashiEntity.INTRO] = new Key[]{k(0, SHEATH), k(28, SHEATH), k(42, READY), k(60, READY)};
         TIMELINES[MusashiEntity.ENRAGE] = new Key[]{k(0, READY), k(10, ENU), k(16, ENR), k(40, ENR), k(50, READY)};
     }
 
