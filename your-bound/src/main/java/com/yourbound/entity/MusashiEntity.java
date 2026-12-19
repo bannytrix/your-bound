@@ -187,6 +187,7 @@ public class MusashiEntity extends Monster {
         super.customServerAiStep();
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         tickWaves();
+        ambientFx();
 
         int atk = getAttack();
         LivingEntity target = getTarget();
@@ -358,6 +359,7 @@ public class MusashiEntity extends Monster {
 
     private void runAttack(int atk, @Nullable LivingEntity target) {
         int t = this.animTicks;
+        swordTrail();
         switch (atk) {
             case SLASH -> {
                 if (t == 0) windupSound();
@@ -468,6 +470,7 @@ public class MusashiEntity extends Monster {
         AABB box = now.minmax(now.move(this.lastPos.subtract(position()))).inflate(0.7D, 0.2D, 0.7D);
         for (LivingEntity e : this.level().getEntitiesOfClass(LivingEntity.class, box, this::isValidVictim)) {
             if (this.dashHit.add(e.getUUID())) {
+                impactFx(e);
                 if (e.hurt(this.damageSources().mobAttack(this), scaled(12.0F))) {
                     e.knockback(1.3D, -this.iaiDir.x, -this.iaiDir.z);
                 }
@@ -585,12 +588,46 @@ public class MusashiEntity extends Monster {
             if (len > 1.0E-4D && (dx * look.x + dz * look.z) / len < minDot) {
                 continue;
             }
+            impactFx(e);
             if (e.hurt(this.damageSources().mobAttack(this), scaled(baseDamage))) {
                 if (radial && len > 1.0E-4D) {
                     e.knockback(knock, -dx / len, -dz / len);
                 } else {
                     e.knockback(knock, Mth.sin(getYRot() * Mth.DEG_TO_RAD), -Mth.cos(getYRot() * Mth.DEG_TO_RAD));
                 }
+            }
+        }
+    }
+
+    private void swordTrail() {
+        if (!(this.level() instanceof ServerLevel sl)) {
+            return;
+        }
+        Vec3 look = Vec3.directionFromRotation(0.0F, getYRot());
+        double bx = getX() + look.x * 1.1D;
+        double bz = getZ() + look.z * 1.1D;
+        sl.sendParticles(dust(), bx, getY() + 1.4D, bz, 4, 0.55D, 0.6D, 0.55D, 0.0D);
+        sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, bx, getY() + 1.4D, bz, 2, 0.5D, 0.5D, 0.5D, 0.05D);
+        if (this.animTicks % 2 == 0) {
+            sl.sendParticles(isEnraged() ? ParticleTypes.FLAME : ParticleTypes.CRIT, bx, getY() + 1.2D, bz, 2, 0.5D, 0.5D, 0.5D, 0.05D);
+        }
+        sl.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 0.1D, getZ(), 1, 0.3D, 0.02D, 0.3D, 0.01D);
+    }
+
+    private void impactFx(LivingEntity e) {
+        if (this.level() instanceof ServerLevel sl) {
+            double y = e.getY() + e.getBbHeight() * 0.6D;
+            sl.sendParticles(ParticleTypes.CRIT, e.getX(), y, e.getZ(), 18, 0.35D, 0.4D, 0.35D, 0.4D);
+            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, e.getX(), y, e.getZ(), 10, 0.4D, 0.4D, 0.4D, 0.25D);
+            sl.sendParticles(dust(), e.getX(), y, e.getZ(), 12, 0.4D, 0.5D, 0.4D, 0.0D);
+        }
+    }
+
+    private void ambientFx() {
+        if (this.tickCount % 3 == 0 && this.level() instanceof ServerLevel sl) {
+            sl.sendParticles(isEnraged() ? ParticleTypes.FLAME : ParticleTypes.ASH, getX(), getY() + 1.5D, getZ(), 2, 0.5D, 0.7D, 0.5D, 0.01D);
+            if (getDeltaMovement().horizontalDistanceSqr() > 0.02D) {
+                sl.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 0.1D, getZ(), 1, 0.2D, 0.02D, 0.2D, 0.01D);
             }
         }
     }

@@ -14,16 +14,18 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * Barras de vida proprias dos bosses do Your Bound.
- * Musashi: vermelha com degrade de preto no topo. Okita: azul-celeste com degrade de preto no topo e marca dos 40%.
+ * Musashi: vermelha. Okita: azul-celeste. Haruta: roxa, com 6 losangos dos milagres restantes. Todas com degrade de preto no topo.
  */
 @Mod.EventBusSubscriber(modid = YourBound.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class BossBarHandler {
     private static final String MUSASHI_KEY = "entity.your_bound.musashi";
     private static final String OKITA_KEY = "entity.your_bound.okita_souji";
+    private static final String HARUTA_KEY = "entity.your_bound.haruta_shigemo";
 
     // cores: {fundo, moldura, topo(preto), meio, base, nome}
     private static final int[] MUSASHI_COLORS = {0xFF120505, 0xFF4A0E0E, 0xFF0B0000, 0xFF8E0D0D, 0xFFE02424, 0xFFEADADA};
     private static final int[] OKITA_COLORS = {0xFF050A12, 0xFF0E2A4A, 0xFF00060B, 0xFF1B5FA8, 0xFF6FC3FF, 0xFFE6F3FF};
+    private static final int[] HARUTA_COLORS = {0xFF0A0510, 0xFF3A1A5A, 0xFF050008, 0xFF6A25B0, 0xFFB86BFF, 0xFFF0E0FF};
 
     private static int theme(LerpingBossEvent bar) {
         if (bar.getName().getContents() instanceof TranslatableContents tc) {
@@ -32,6 +34,9 @@ public class BossBarHandler {
             }
             if (OKITA_KEY.equals(tc.getKey())) {
                 return 2;
+            }
+            if (HARUTA_KEY.equals(tc.getKey())) {
+                return 3;
             }
         }
         return 0;
@@ -45,8 +50,8 @@ public class BossBarHandler {
             return;
         }
         event.setCanceled(true);
-        int[] c = th == 1 ? MUSASHI_COLORS : OKITA_COLORS;
-        float mark = th == 1 ? 0.5F : 0.4F;
+        int[] c = th == 1 ? MUSASHI_COLORS : (th == 2 ? OKITA_COLORS : HARUTA_COLORS);
+        float mark = th == 1 ? 0.5F : (th == 2 ? 0.4F : -1.0F);
 
         Minecraft mc = Minecraft.getInstance();
         GuiGraphics g = event.getGuiGraphics();
@@ -79,9 +84,24 @@ public class BossBarHandler {
             g.fillGradient(left, mid, left + fw, top + barH, c[3], c[4]);
         }
         // marca da fase de furia
-        int mx = left + Math.round(barW * mark);
-        g.fill(mx, top, mx + 1, top + barH, 0xFF000000);
+        if (mark > 0.0F) {
+            int mx = left + Math.round(barW * mark);
+            g.fill(mx, top, mx + 1, top + barH, 0xFF000000);
+        }
+        // Haruta: 6 losangos = milagres restantes
+        if (th == 3 && bar.getName().getContents() instanceof TranslatableContents tc2) {
+            Object[] args = tc2.getArgs();
+            int miracles = args.length > 0 && args[0] instanceof Integer i ? i : 0;
+            int py = top + barH + 5;
+            int startX = cx - (6 * 8) / 2;
+            for (int n = 0; n < 6; n++) {
+                int px = startX + n * 8;
+                int col = n < miracles ? 0xFFE8C6FF : 0xFF2A1840;
+                g.fill(px + 2, py, px + 4, py + 6, col);
+                g.fill(px, py + 2, px + 6, py + 4, col);
+            }
+        }
 
-        event.setIncrement(28);
+        event.setIncrement(th == 3 ? 36 : 28);
     }
 }

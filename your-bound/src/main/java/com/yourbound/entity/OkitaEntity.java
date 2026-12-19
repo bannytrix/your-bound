@@ -183,7 +183,7 @@ public class OkitaEntity extends Monster {
                 return false;
             }
             if (atk == NONE && this.dodgeCooldown <= 0 && source.getEntity() != null
-                    && this.random.nextFloat() < (isEnraged() ? 0.18F : 0.12F)) {
+                    && this.random.nextFloat() < (isEnraged() ? 0.34F : 0.25F)) {
                 dodge(source.getEntity());
                 return false;
             }
@@ -207,7 +207,7 @@ public class OkitaEntity extends Monster {
         startAttack(DODGE);
         setDeltaMovement(px * 1.0D + dx / len * 0.15D, 0.12D, pz * 1.0D + dz / len * 0.15D);
         this.hasImpulse = true;
-        this.dodgeCooldown = 60;
+        this.dodgeCooldown = 40;
         playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.9F);
         if (this.level() instanceof ServerLevel sl) {
             sl.sendParticles(ParticleTypes.POOF, getX(), getY() + 1.0D, getZ(), 10, 0.3D, 0.5D, 0.3D, 0.05D);
@@ -219,6 +219,7 @@ public class OkitaEntity extends Monster {
     protected void customServerAiStep() {
         super.customServerAiStep();
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
+        ambientFx();
         if (this.dodgeCooldown > 0) {
             this.dodgeCooldown--;
         }
@@ -380,6 +381,7 @@ public class OkitaEntity extends Monster {
 
     private void runAttack(int atk, @Nullable LivingEntity target) {
         int t = this.animTicks;
+        swordTrail();
         switch (atk) {
             case THRUST -> thrustRound(t, target);
             case SANDAN2 -> {
@@ -393,8 +395,8 @@ public class OkitaEntity extends Monster {
                 if (t == 0) windupSound();
                 if (t <= 23) face(target, 40.0F);
                 if (t == 7 || t == 11 || t == 15 || t == 19 || t == 23) lunge(0.45D);
-                if (t == 8 || t == 16 || t == 24) strike(-35.0D, 3.6D, 0.15D, 4.0F, 0.3F);
-                if (t == 12 || t == 20) strike(35.0D, 3.6D, 0.15D, 4.0F, 0.3F);
+                if (t == 8 || t == 16 || t == 24) strike(-35.0D, 3.6D, 0.15D, 7.0F, 0.3F);
+                if (t == 12 || t == 20) strike(35.0D, 3.6D, 0.15D, 7.0F, 0.3F);
             }
             case SHUKUCHI -> {
                 if (t == 0) {
@@ -455,7 +457,7 @@ public class OkitaEntity extends Monster {
                 Vec3 p = position().add(0.0D, 1.2D, 0.0D).add(look.scale(3.0D));
                 sl.sendParticles(ParticleTypes.CRIT, p.x, p.y, p.z, 5, 0.2D, 0.2D, 0.2D, 0.2D);
             }
-            meleeHit(4.6D, 0.8D, 5.0F, 0.4F);
+            meleeHit(4.6D, 0.8D, 9.0F, 0.4F);
         }
     }
 
@@ -466,7 +468,7 @@ public class OkitaEntity extends Monster {
             this.dashPhase = 2;
             Vec3 mv = getDeltaMovement();
             setDeltaMovement(0.0D, mv.y, 0.0D);
-            strike(-35.0D, 4.0D, 0.0D, 7.0F, 0.8F);
+            strike(-35.0D, 4.0D, 0.0D, 12.0F, 0.8F);
             return;
         }
         Vec3 d = Vec3.directionFromRotation(0.0F, getYRot());
@@ -517,6 +519,7 @@ public class OkitaEntity extends Monster {
                 continue;
             }
             boolean blocking = e instanceof Player p && p.isBlocking();
+            impactFx(e);
             if (e.hurt(this.damageSources().mobAttack(this), scaled(baseDamage))) {
                 e.knockback(knock, Mth.sin(getYRot() * Mth.DEG_TO_RAD), -Mth.cos(getYRot() * Mth.DEG_TO_RAD));
             }
@@ -551,6 +554,41 @@ public class OkitaEntity extends Monster {
             double ang = Math.toRadians(-spanDeg / 2.0D + spanDeg * i / (pts - 1.0D));
             Vec3 pos = center.add(forward.scale(Math.cos(ang) * radius)).add(a.scale(Math.sin(ang) * radius));
             sl.sendParticles(p, pos.x, pos.y, pos.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
+    }
+
+    private void swordTrail() {
+        if (!(this.level() instanceof ServerLevel sl)) {
+            return;
+        }
+        Vec3 look = Vec3.directionFromRotation(0.0F, getYRot());
+        double bx = getX() + look.x * 1.1D;
+        double bz = getZ() + look.z * 1.1D;
+        sl.sendParticles(dust(), bx, getY() + 1.4D, bz, 4, 0.55D, 0.6D, 0.55D, 0.0D);
+        sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, bx, getY() + 1.4D, bz, 2, 0.5D, 0.5D, 0.5D, 0.05D);
+        if (this.animTicks % 2 == 0) {
+            sl.sendParticles(ParticleTypes.CHERRY_LEAVES, bx, getY() + 1.3D, bz, 2, 0.5D, 0.4D, 0.5D, 0.02D);
+        }
+        sl.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 0.1D, getZ(), 1, 0.3D, 0.02D, 0.3D, 0.01D);
+    }
+
+    private void impactFx(LivingEntity e) {
+        if (this.level() instanceof ServerLevel sl) {
+            double y = e.getY() + e.getBbHeight() * 0.6D;
+            sl.sendParticles(ParticleTypes.CRIT, e.getX(), y, e.getZ(), 18, 0.35D, 0.4D, 0.35D, 0.4D);
+            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, e.getX(), y, e.getZ(), 10, 0.4D, 0.4D, 0.4D, 0.25D);
+            sl.sendParticles(dust(), e.getX(), y, e.getZ(), 12, 0.4D, 0.5D, 0.4D, 0.0D);
+            sl.sendParticles(ParticleTypes.CHERRY_LEAVES, e.getX(), y, e.getZ(), 6, 0.4D, 0.4D, 0.4D, 0.05D);
+        }
+    }
+
+    private void ambientFx() {
+        if (this.tickCount % 3 == 0 && this.level() instanceof ServerLevel sl) {
+            sl.sendParticles(ParticleTypes.CHERRY_LEAVES, getX(), getY() + 1.8D, getZ(), 1, 0.5D, 0.5D, 0.5D, 0.01D);
+            if (getDeltaMovement().horizontalDistanceSqr() > 0.02D) {
+                sl.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 0.1D, getZ(), 2, 0.2D, 0.02D, 0.2D, 0.01D);
+                sl.sendParticles(dust(), getX(), getY() + 0.8D, getZ(), 3, 0.3D, 0.5D, 0.3D, 0.0D);
+            }
         }
     }
 

@@ -16,4 +16,7 @@ public class ModItems {
 
     public static final RegistryObject<Item> OKITA_SPAWN_EGG = ITEMS.register("okita_souji_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.OKITA, 0x2B6CB0, 0xF4A7C0, new Item.Properties()));
+
+    public static final RegistryObject<Item> HARUTA_SPAWN_EGG = ITEMS.register("haruta_shigemo_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntities.HARUTA, 0x5B2A86, 0xEFE6FF, new Item.Properties()));
 }

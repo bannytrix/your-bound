@@ -2,5 +2,9 @@
   "entity.your_bound.musashi": "Miyamoto Musashi",
   "item.your_bound.musashi_spawn_egg": "Miyamoto Musashi Spawn Egg",
   "entity.your_bound.okita_souji": "Okita Souji",
-  "item.your_bound.okita_souji_spawn_egg": "Okita Souji Spawn Egg"
+  "item.your_bound.okita_souji_spawn_egg": "Okita Souji Spawn Egg",
+  "entity.your_bound.haruta_shigemo": "Haruta Shigemo",
+  "item.your_bound.haruta_shigemo_spawn_egg": "Haruta Shigemo Spawn Egg",
+  "entity.your_bound.living_sword": "Living Sword",
+  "effect.your_bound.jaw_broken": "Jaw Breaker"
 }

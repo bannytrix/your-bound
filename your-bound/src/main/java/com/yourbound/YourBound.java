@@ -1,7 +1,9 @@
 package com.yourbound;
 
+import com.yourbound.entity.HarutaEntity;
 import com.yourbound.entity.MusashiEntity;
 import com.yourbound.entity.OkitaEntity;
+import com.yourbound.registry.ModEffects;
 import com.yourbound.registry.ModEntities;
 import com.yourbound.registry.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -19,6 +21,7 @@ public class YourBound {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModEntities.ENTITIES.register(bus);
         ModItems.ITEMS.register(bus);
+        ModEffects.EFFECTS.register(bus);
         bus.addListener(this::onAttributes);
         bus.addListener(this::onCreativeTab);
     }
@@ -26,12 +29,14 @@ public class YourBound {
     private void onAttributes(EntityAttributeCreationEvent event) {
         event.put(ModEntities.MUSASHI.get(), MusashiEntity.createAttributes().build());
         event.put(ModEntities.OKITA.get(), OkitaEntity.createAttributes().build());
+        event.put(ModEntities.HARUTA.get(), HarutaEntity.createAttributes().build());
     }
 
     private void onCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ModItems.MUSASHI_SPAWN_EGG.get());
             event.accept(ModItems.OKITA_SPAWN_EGG.get());
+            event.accept(ModItems.HARUTA_SPAWN_EGG.get());
         }
     }
 }

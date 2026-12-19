@@ -1,4 +1,4 @@
-YOUR BOUND 0.2.0  -  Forge 1.20.1 (47.x)  -  Java 17
+YOUR BOUND 0.3.0  -  Forge 1.20.1 (47.x)  -  Java 17
 =====================================================
 Conteudo: Miyamoto Musashi (mob/boss) com katana propria, barra de vida vermelha
 com degrade preto, ataques corpo a corpo e cortes a distancia.
@@ -9,7 +9,7 @@ JEITO 1 - No seu PC (Windows)
   1. Extraia esta pasta.
   2. De dois cliques em  build.bat   (precisa de internet na primeira vez;
      ele baixa Gradle, Forge e, se faltar, o Java 17 instalado (o build.bat te guia)).
-  3. O arquivo fica em  build\libs\your-bound-forge-1.20.1-0.2.0.jar
+  3. O arquivo fica em  build\libs\your-bound-forge-1.20.1-0.3.0.jar
   4. Copie para a pasta .minecraft\mods (Forge 1.20.1).
 
 JEITO 2 - Sem instalar nada (GitHub)
@@ -46,9 +46,30 @@ OKITA SOUJI (novo na 0.2.0)
   Sequencia ........ 5 cortes rapidos (escudo!).
   Shukuchi ......... avanco relampago + corte.
   Bloquear 3 golpes seguidos deixa ela TONTA por ~2s: ela leva +50% de dano.
-  Tem 12% de chance de se ESQUIVAR dos seus golpes (animacao de desvio, e um
-  pequeno tempo de recarga entre desvios).
+  Tem 25% de chance (34% na furia) de se ESQUIVAR dos seus golpes (animacao de desvio,
+  e um curto tempo de recarga entre desvios). Dano aumentado na 0.3.0.
   Abaixo de 40% de vida: modo furia (petalas de cerejeira, mais rapida, duas Sandan-zuki seguidas).
+
+HARUTA SHIGEMO (novo na 0.3.0)
+------------------------------
+  Ovo gerador: aba "Ovos geradores"  ou  /summon your_bound:haruta_shigemo
+  Vida 90, mas tem 6 MILAGRES: ao "morrer" volta com 15 de vida (a barra mostra 6 losangos);
+  na 7a vez morre de verdade.
+  Luta de forma covarde: se afasta quando voce chega perto e ataca pelas costas (golpe +30%).
+  Com a espada: estocadas, 2 cortes, ou ARREMESSA a katana.
+  A katana tem vida propria: te segue, ataca sozinha (corte avancando, corte para cima,
+  arremesso/bumerangue que tambem fere na volta). Se voce bater nela, ela fica ATORDOADA
+  por 4s, mas nunca morre.
+  Sem a espada ele da socos (jab, direto e gancho) e pode chamar a espada de volta.
+  Todos os golpes sao BLOQUEAVEIS, mas gastam o DOBRO de durabilidade do escudo.
+  ULTIMATE "Quebra-Queixo": com a espada ja arremessada, um circulo aparece no chao embaixo
+  de voce - SAIA DELE. Se acertar: dano brutal que nunca mata, efeito Queixo Quebrado
+  (tela cinza, camera tonta, nausea e MOVIMENTO INVERTIDO por ~8s). Durante o efeito os golpes
+  do Haruta e da espada nao conseguem te matar (deixam 1 de vida); depois passa e volta ao normal.
+  Se estiver bloqueando com escudo, o escudo e desativado e o efeito e bem menor.
+
+KATANAS: agora usam modelos das katanas do JujutsuCraft (Musashi: Kusakabe, Okita: Miwa,
+Haruta: Shigemo, com a mao no cabo).
 
 ARQUIVOS PRINCIPAIS
 -------------------

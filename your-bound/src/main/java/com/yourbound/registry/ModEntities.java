@@ -1,6 +1,8 @@
 package com.yourbound.registry;
 
 import com.yourbound.YourBound;
+import com.yourbound.entity.HarutaEntity;
+import com.yourbound.entity.LivingSwordEntity;
 import com.yourbound.entity.MusashiEntity;
 import com.yourbound.entity.OkitaEntity;
 import net.minecraft.world.entity.EntityType;
@@ -24,4 +26,18 @@ public class ModEntities {
                     .sized(0.6F, 1.95F)
                     .clientTrackingRange(10)
                     .build("okita_souji"));
+
+    public static final RegistryObject<EntityType<HarutaEntity>> HARUTA = ENTITIES.register("haruta_shigemo",
+            () -> EntityType.Builder.of(HarutaEntity::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(10)
+                    .build("haruta_shigemo"));
+
+    public static final RegistryObject<EntityType<LivingSwordEntity>> SWORD = ENTITIES.register("living_sword",
+            () -> EntityType.Builder.<LivingSwordEntity>of(LivingSwordEntity::new, MobCategory.MISC)
+                    .sized(0.8F, 0.8F)
+                    .clientTrackingRange(12)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .build("living_sword"));
 }

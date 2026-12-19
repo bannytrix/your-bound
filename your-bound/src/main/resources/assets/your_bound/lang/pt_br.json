@@ -2,5 +2,9 @@
   "entity.your_bound.musashi": "Miyamoto Musashi",
   "item.your_bound.musashi_spawn_egg": "Ovo gerador de Miyamoto Musashi",
   "entity.your_bound.okita_souji": "Okita Souji",
-  "item.your_bound.okita_souji_spawn_egg": "Ovo gerador de Okita Souji"
+  "item.your_bound.okita_souji_spawn_egg": "Ovo gerador de Okita Souji",
+  "entity.your_bound.haruta_shigemo": "Haruta Shigemo",
+  "item.your_bound.haruta_shigemo_spawn_egg": "Ovo gerador de Haruta Shigemo",
+  "entity.your_bound.living_sword": "Espada Viva",
+  "effect.your_bound.jaw_broken": "Queixo Quebrado"
 }
