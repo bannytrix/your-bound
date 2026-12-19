@@ -577,7 +577,7 @@ public class HarutaEntity extends Monster {
     // ------------------------------------------------------------------ ferramentas
 
     public boolean isValidVictim(LivingEntity e) {
-        if (e == this || !e.isAlive() || e instanceof LivingSwordEntity) {
+        if (e == this || !e.isAlive()) {
             return false;
         }
         if (e instanceof Player p) {
