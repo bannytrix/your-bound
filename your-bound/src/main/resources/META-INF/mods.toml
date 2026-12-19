@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="your_bound"
+version="0.2.0"
+displayName="Your Bound"
+authors="Voce"
+description='''
+Um mod de RPG para Minecraft. Primeiro desafio: Miyamoto Musashi,
+um espadachim lendario com katana, cortes a distancia e uma barra de vida so dele.
+'''
+
+[[dependencies.your_bound]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.your_bound]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

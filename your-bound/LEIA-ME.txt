@@ -1,0 +1,59 @@
+YOUR BOUND 0.2.0  -  Forge 1.20.1 (47.x)  -  Java 17
+=====================================================
+Conteudo: Miyamoto Musashi (mob/boss) com katana propria, barra de vida vermelha
+com degrade preto, ataques corpo a corpo e cortes a distancia.
+
+COMO GERAR O .JAR (escolha UM jeito)
+------------------------------------
+JEITO 1 - No seu PC (Windows)
+  1. Extraia esta pasta.
+  2. De dois cliques em  build.bat   (precisa de internet na primeira vez;
+     ele baixa Gradle, Forge e, se faltar, o Java 17 instalado (o build.bat te guia)).
+  3. O arquivo fica em  build\libs\your-bound-forge-1.20.1-0.2.0.jar
+  4. Copie para a pasta .minecraft\mods (Forge 1.20.1).
+
+JEITO 2 - Sem instalar nada (GitHub)
+  1. Crie um repositorio no github.com e envie todo o conteudo desta pasta
+     (inclusive a pasta oculta .github).
+  2. Aba "Actions" -> "Compilar o mod (.jar)" -> espere ~3 minutos.
+  3. Abra a execucao concluida e baixe o artefato "your-bound-jar".
+
+COMO TESTAR NO JOGO
+-------------------
+  - Modo criativo: aba "Ovos geradores" -> Ovo gerador de Miyamoto Musashi
+    ou:  /summon your_bound:musashi
+  - Ele so ataca jogadores em SOBREVIVENCIA (ignora criativo/espectador).
+  - Dificuldade Pacifica faz ele sumir (como qualquer monstro).
+
+COMO DESVIAR (resumo dos golpes)
+--------------------------------
+  Corte rapido / Combo (3 golpes) ... recue ou ande de lado; o 3o golpe e o mais forte.
+  Giro ......................... afaste-se mais de 4 blocos, ou use escudo.
+  Onda alta (vertical) ......... saia da linha, 1 bloco de lado basta.
+  Onda baixa (rente ao chao) ... PULE.
+  Onda em X (2 diagonais) ...... desvie de lado entre os dois cortes.
+  Iaijutsu ..................... uma linha vermelha de particulas mostra o trajeto;
+                                 saia dela. Depois do golpe ele fica parado: contra-ataque!
+  Abaixo de 50% de vida ele entra em furia (mais rapido, ataques mais seguidos,
+  e o leque de ondas + onda baixa em sequencia).
+  Vida 260, armadura 4. Dano escala com a dificuldade (Facil x0.7, Normal x1, Dificil x1.3).
+
+OKITA SOUJI (novo na 0.2.0)
+---------------------------
+  Ovo gerador: aba "Ovos geradores"  ou  /summon your_bound:okita_souji
+  Vida 130, muito rapida, golpes rapidos que ELA MIRA em voce: bloqueie com ESCUDO.
+  Sandan-zuki ...... 3 estocadas quase juntas (bloqueie ou recue).
+  Sequencia ........ 5 cortes rapidos (escudo!).
+  Shukuchi ......... avanco relampago + corte.
+  Bloquear 3 golpes seguidos deixa ela TONTA por ~2s: ela leva +50% de dano.
+  Tem 12% de chance de se ESQUIVAR dos seus golpes (animacao de desvio, e um
+  pequeno tempo de recarga entre desvios).
+  Abaixo de 40% de vida: modo furia (petalas de cerejeira, mais rapida, duas Sandan-zuki seguidas).
+
+ARQUIVOS PRINCIPAIS
+-------------------
+  entity/MusashiEntity.java  IA, ataques, fases, barra de vida (servidor)
+  entity/SlashWave.java      onda de corte (particulas + dano)
+  client/MusashiModel.java   animacoes (poses por ataque)
+  client/KatanaLayer.java    desenha a katana (KatanaMeshData = modelo convertido do seu zip)
+  client/BossBarHandler.java barra de vida vermelha / degrade preto
