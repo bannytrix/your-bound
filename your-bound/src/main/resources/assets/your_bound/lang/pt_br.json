@@ -16,7 +16,7 @@
   "advancements.your_bound.haruta.title": "Fim dos Milagres",
   "advancements.your_bound.haruta.description": "Derrote Haruta Shigemo de vez. Para invocá-lo, sobreviva a uma queda com 1,5 coração ou menos.",
   "advancements.your_bound.master.title": "Laço Inquebrável",
-  "advancements.your_bound.master.description": "Derrote Musashi, Okita e Haruta.",
+  "advancements.your_bound.master.description": "Derrote Musashi, Okita, Haruta e Rengoku.",
   "ritual.your_bound.musashi": "A lâmina queima... uma presença calma desperta.",
   "ritual.your_bound.okita": "Pétalas giram ao seu redor... alguém está chegando.",
   "ritual.your_bound.haruta": "Você sobreviveu por pura sorte... e alguém notou.",
@@ -30,5 +30,13 @@
   "dialogue.your_bound.okita_souji.intro3": "Ahh, que olhar corajoso! Vamos ver quanto tempo ele dura, kya-ha-ha!",
   "dialogue.your_bound.haruta_shigemo.intro1": "Ora, ora... veio mesmo me enfrentar? Que fofo. Nem preciso me esforçar.",
   "dialogue.your_bound.haruta_shigemo.intro2": "Pode vir com tudo! Se eu cair, o milagre me levanta de novo. Ninguém vence a sorte!",
-  "dialogue.your_bound.haruta_shigemo.intro3": "Hmm, você tem cara de quem vai chorar quando a minha espada te encontrar."
+  "dialogue.your_bound.haruta_shigemo.intro3": "Hmm, você tem cara de quem vai chorar quando a minha espada te encontrar.",
+  "entity.your_bound.rengoku_kyojuro": "Kyojuro Rengoku",
+  "item.your_bound.rengoku_kyojuro_spawn_egg": "Ovo gerador de Kyojuro Rengoku",
+  "advancements.your_bound.rengoku.title": "O Coração em Chamas",
+  "advancements.your_bound.rengoku.description": "Derrote Kyojuro Rengoku. Para invocá-lo, apague uma fogueira acesa despejando um balde de água nela.",
+  "ritual.your_bound.rengoku": "A fogueira se apagou... mas uma chama maior desperta.",
+  "dialogue.your_bound.rengoku_kyojuro.intro1": "Que fogueira bonita você apagou! Agora acenda o coração e lute comigo de peito aberto!",
+  "dialogue.your_bound.rengoku_kyojuro.intro2": "Não darei um passo para trás. Mostre-me a força da sua vontade!",
+  "dialogue.your_bound.rengoku_kyojuro.intro3": "Estou de barriga cheia e com o coração em chamas! Vamos começar!"
 }

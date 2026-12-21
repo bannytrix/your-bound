@@ -14,6 +14,7 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.MUSASHI.get(), MusashiRenderer::new);
         event.registerEntityRenderer(ModEntities.OKITA.get(), OkitaRenderer::new);
         event.registerEntityRenderer(ModEntities.HARUTA.get(), HarutaRenderer::new);
+        event.registerEntityRenderer(ModEntities.RENGOKU.get(), RengokuRenderer::new);
         event.registerEntityRenderer(ModEntities.SWORD.get(), LivingSwordRenderer::new);
     }
 }

@@ -5,6 +5,7 @@ import com.yourbound.entity.HarutaEntity;
 import com.yourbound.entity.LivingSwordEntity;
 import com.yourbound.entity.MusashiEntity;
 import com.yourbound.entity.OkitaEntity;
+import com.yourbound.entity.RengokuEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.registries.DeferredRegister;
@@ -32,6 +33,13 @@ public class ModEntities {
                     .sized(0.6F, 1.95F)
                     .clientTrackingRange(10)
                     .build("haruta_shigemo"));
+
+    public static final RegistryObject<EntityType<RengokuEntity>> RENGOKU = ENTITIES.register("rengoku_kyojuro",
+            () -> EntityType.Builder.of(RengokuEntity::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(10)
+                    .fireImmune()
+                    .build("rengoku_kyojuro"));
 
     public static final RegistryObject<EntityType<LivingSwordEntity>> SWORD = ENTITIES.register("living_sword",
             () -> EntityType.Builder.<LivingSwordEntity>of(LivingSwordEntity::new, MobCategory.MISC)

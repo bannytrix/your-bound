@@ -10,7 +10,11 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.brewing.PlayerBrewedPotionEvent;
@@ -79,6 +83,23 @@ public class RitualEvents {
     public static void onBrew(PlayerBrewedPotionEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) {
             RitualManager.start(p, RitualManager.Type.OKITA);
+        }
+    }
+
+    /** Rengoku: apagar uma fogueira ACESA despejando um balde de agua nela. */
+    @SubscribeEvent
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || !event.getItemStack().is(Items.WATER_BUCKET)) {
+            return;
+        }
+        Level level = event.getLevel();
+        BlockState st = level.getBlockState(event.getPos());
+        if (!st.is(BlockTags.CAMPFIRES)) {
+            return;
+        }
+        if (st.hasProperty(BlockStateProperties.LIT) && st.getValue(BlockStateProperties.LIT)
+                && st.hasProperty(BlockStateProperties.WATERLOGGED) && !st.getValue(BlockStateProperties.WATERLOGGED)) {
+            RitualManager.start(p, RitualManager.Type.RENGOKU);
         }
     }
 

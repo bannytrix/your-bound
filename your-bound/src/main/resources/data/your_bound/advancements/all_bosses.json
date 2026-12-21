@@ -39,6 +39,14 @@
           "type": "your_bound:haruta_shigemo"
         }
       }
+    },
+    "rengoku": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "your_bound:rengoku_kyojuro"
+        }
+      }
     }
   },
   "requirements": [
@@ -50,6 +58,9 @@
     ],
     [
       "haruta"
+    ],
+    [
+      "rengoku"
     ]
   ],
   "rewards": {

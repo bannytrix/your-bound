@@ -16,7 +16,7 @@
   "advancements.your_bound.haruta.title": "End of Miracles",
   "advancements.your_bound.haruta.description": "Defeat Haruta Shigemo for good. Summon him by surviving a fall with 1.5 hearts or less.",
   "advancements.your_bound.master.title": "Unbreakable Bond",
-  "advancements.your_bound.master.description": "Defeat Musashi, Okita and Haruta.",
+  "advancements.your_bound.master.description": "Defeat Musashi, Okita, Haruta and Rengoku.",
   "ritual.your_bound.musashi": "The blade burns... a calm presence awakens.",
   "ritual.your_bound.okita": "Petals swirl around you... someone is coming.",
   "ritual.your_bound.haruta": "You survived by pure luck... and someone noticed.",
@@ -30,5 +30,13 @@
   "dialogue.your_bound.okita_souji.intro3": "Ahh, what brave eyes! Let's see how long they last, kya-ha-ha!",
   "dialogue.your_bound.haruta_shigemo.intro1": "Well, well... you really came to fight me? How cute. I don't even need to try.",
   "dialogue.your_bound.haruta_shigemo.intro2": "Bring it on! If I fall, a miracle picks me back up. Nobody beats luck!",
-  "dialogue.your_bound.haruta_shigemo.intro3": "Hmm, you look like someone who will cry when my sword finds you."
+  "dialogue.your_bound.haruta_shigemo.intro3": "Hmm, you look like someone who will cry when my sword finds you.",
+  "entity.your_bound.rengoku_kyojuro": "Kyojuro Rengoku",
+  "item.your_bound.rengoku_kyojuro_spawn_egg": "Kyojuro Rengoku Spawn Egg",
+  "advancements.your_bound.rengoku.title": "The Heart Ablaze",
+  "advancements.your_bound.rengoku.description": "Defeat Kyojuro Rengoku. Summon him by putting out a lit campfire with a bucket of water.",
+  "ritual.your_bound.rengoku": "The campfire is out... but a greater flame awakens.",
+  "dialogue.your_bound.rengoku_kyojuro.intro1": "What a fine campfire you put out! Now set your heart ablaze and fight me head-on!",
+  "dialogue.your_bound.rengoku_kyojuro.intro2": "I won't take a single step back. Show me the strength of your will!",
+  "dialogue.your_bound.rengoku_kyojuro.intro3": "My stomach is full and my heart is on fire! Let's begin!"
 }

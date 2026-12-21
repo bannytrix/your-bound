@@ -4,6 +4,7 @@ import com.yourbound.YourBound;
 import com.yourbound.entity.HarutaEntity;
 import com.yourbound.entity.MusashiEntity;
 import com.yourbound.entity.OkitaEntity;
+import com.yourbound.entity.RengokuEntity;
 import com.yourbound.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -43,7 +44,7 @@ import java.util.UUID;
  */
 @Mod.EventBusSubscriber(modid = YourBound.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class RitualManager {
-    public enum Type { MUSASHI, OKITA, HARUTA }
+    public enum Type { MUSASHI, OKITA, HARUTA, RENGOKU }
 
     private static final class Ritual {
         final ServerLevel level;
@@ -106,6 +107,7 @@ public final class RitualManager {
             case MUSASHI -> !level.getEntitiesOfClass(MusashiEntity.class, box, e -> e.isAlive()).isEmpty();
             case OKITA -> !level.getEntitiesOfClass(OkitaEntity.class, box, e -> e.isAlive()).isEmpty();
             case HARUTA -> !level.getEntitiesOfClass(HarutaEntity.class, box, e -> e.isAlive()).isEmpty();
+            case RENGOKU -> !level.getEntitiesOfClass(RengokuEntity.class, box, e -> e.isAlive()).isEmpty();
         };
     }
 
@@ -171,6 +173,10 @@ public final class RitualManager {
             case OKITA -> {
                 okitaFx(r, t);
                 total = 46;
+            }
+            case RENGOKU -> {
+                rengokuFx(r, t);
+                total = 56;
             }
             default -> {
                 harutaFx(r, t);
@@ -257,6 +263,42 @@ public final class RitualManager {
         }
     }
 
+    private static void rengokuFx(Ritual r, int t) {
+        ServerLevel l = r.level;
+        for (int k = 0; k < 4; k++) {
+            double ang = t * 0.35D + k * Math.PI / 2.0D;
+            double rad = 0.6D + t * 0.05D;
+            l.sendParticles(ParticleTypes.FLAME, r.pos.x + Math.cos(ang) * rad, r.pos.y + 0.1D + (t % 24) * 0.12D,
+                    r.pos.z + Math.sin(ang) * rad, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
+        l.sendParticles(DUST_RED, r.pos.x, r.pos.y + 0.5D + t * 0.03D, r.pos.z, 3, 0.5D, 0.4D, 0.5D, 0.0D);
+        if (t == 0) {
+            sound(r, SoundEvents.FIRECHARGE_USE, 1.6F, 0.7F);
+        }
+        if (t == 24) {
+            for (int i = 0; i < 40; i++) {
+                double ang = Math.PI * 2.0D * i / 40.0D;
+                l.sendParticles(ParticleTypes.FLAME, r.pos.x + Math.cos(ang) * 3.0D, r.pos.y + 0.1D, r.pos.z + Math.sin(ang) * 3.0D,
+                        2, 0.0D, 0.3D, 0.0D, 0.02D);
+            }
+            sound(r, SoundEvents.BLAZE_AMBIENT, 1.6F, 0.6F);
+        }
+        if (t >= 40 && t < 54) {
+            for (int i = 0; i < 6; i++) {
+                l.sendParticles(ParticleTypes.FLAME, r.pos.x, r.pos.y + (t - 40) * 0.5D + i * 0.4D, r.pos.z, 3, 0.4D, 0.2D, 0.4D, 0.05D);
+            }
+            l.sendParticles(ParticleTypes.LAVA, r.pos.x, r.pos.y + 1.0D, r.pos.z, 1, 0.6D, 0.5D, 0.6D, 0.0D);
+        }
+        if (t == 40) {
+            sound(r, SoundEvents.BLAZE_SHOOT, 2.0F, 0.5F);
+        }
+        if (t == 52) {
+            l.sendParticles(ParticleTypes.FLASH, r.pos.x, r.pos.y + 1.0D, r.pos.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            l.sendParticles(ParticleTypes.EXPLOSION, r.pos.x, r.pos.y + 0.8D, r.pos.z, 3, 0.6D, 0.5D, 0.6D, 0.0D);
+            sound(r, SoundEvents.GENERIC_EXPLODE, 1.2F, 1.2F);
+        }
+    }
+
     private static void harutaFx(Ritual r, int t) {
         ServerLevel l = r.level;
         for (int k = 0; k < 3; k++) {
@@ -298,6 +340,14 @@ public final class RitualManager {
             }
             case OKITA -> {
                 OkitaEntity e = ModEntities.OKITA.get().create(l);
+                if (e != null) {
+                    place(e, r, p);
+                    e.startIntro();
+                    l.addFreshEntity(e);
+                }
+            }
+            case RENGOKU -> {
+                RengokuEntity e = ModEntities.RENGOKU.get().create(l);
                 if (e != null) {
                     place(e, r, p);
                     e.startIntro();

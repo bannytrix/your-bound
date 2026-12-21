@@ -1,4 +1,4 @@
-YOUR BOUND 0.4.0  -  Forge 1.20.1 (47.x)  -  Java 17
+YOUR BOUND 0.5.0  -  Forge 1.20.1 (47.x)  -  Java 17
 =====================================================
 Conteudo: Miyamoto Musashi (mob/boss) com katana propria, barra de vida vermelha
 com degrade preto, ataques corpo a corpo e cortes a distancia.
@@ -9,7 +9,7 @@ JEITO 1 - No seu PC (Windows)
   1. Extraia esta pasta.
   2. De dois cliques em  build.bat   (precisa de internet na primeira vez;
      ele baixa Gradle, Forge e, se faltar, o Java 17 instalado (o build.bat te guia)).
-  3. O arquivo fica em  build\libs\your-bound-forge-1.20.1-0.4.0.jar
+  3. O arquivo fica em  build\libs\your-bound-forge-1.20.1-0.5.0.jar
   4. Copie para a pasta .minecraft\mods (Forge 1.20.1).
 
 JEITO 2 - Sem instalar nada (GitHub)
@@ -23,6 +23,7 @@ COMO INVOCAR (novo na 0.4.0) - com animacao de surgimento e fala de inicio de lu
   Musashi ... jogue uma ESPADA DE PEDRA no fogo ou na lava (ela precisa queimar).
   Okita ..... coma uma MACA DOURADA, ou retire qualquer POCAO do suporte de pocoes.
   Haruta .... sobreviva a uma QUEDA forte (6+ de dano) ficando com 1,5 CORACAO ou menos.
+  Rengoku .. apague uma FOGUEIRA ACESA despejando um BALDE DE AGUA nela.
   O chefe aparece a ~7 blocos de voce; nao funciona na dificuldade Pacifica nem se ja
   houver um do mesmo tipo por perto. Conquistas: aperte L -> aba "Your Bound".
   (Ovo gerador e /summon continuam funcionando para testes.)
@@ -79,6 +80,20 @@ HARUTA SHIGEMO (novo na 0.3.0)
 
 KATANAS: agora usam modelos das katanas do JujutsuCraft (Musashi: Kusakabe, Okita: Miwa,
 Haruta: Shigemo, com a mao no cabo).
+
+KYOJURO RENGOKU (novo na 0.5.0) - Pilar da Chama
+------------------------------------------------
+  Ovo gerador: aba "Ovos geradores"  ou  /summon your_bound:rengoku_kyojuro
+  Vida 240, nunca recua e tudo o que acerta INCENDEIA (4s, exceto golpes bloqueados com escudo).
+  So usa tecnicas REAIS da Respiracao da Chama (as formas 6, 7 e 8 nunca apareceram na obra):
+  1a Fogo Desconhecido ........ avanco em linha reta + UM corte horizontal. Saia da linha.
+  2a Sol Escaldante Ascendente  corte em arco para cima (te lanca para o alto).
+  3a Universo Flamejante ...... corte para baixo da guarda alta; explosao de fogo na frente dele.
+  4a Ondulacao de Chamas Florescentes  giro circular; ENQUANTO gira ele DEFENDE (recebe so 35% do dano):
+                                 espere o giro acabar para contra-atacar.
+  5a Tigre de Chamas .......... investida com varios cortes em forma de tigre de fogo.
+  9a Rengoku (so abaixo de 50% de vida) .. longa preparacao, avanco rapidissimo e explosao enorme
+                                 (sem quebrar blocos). Depois ele fica parado: contra-ataque!
 
 ARQUIVOS PRINCIPAIS
 -------------------

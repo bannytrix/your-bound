@@ -21,6 +21,7 @@ public final class SwordMesh {
     public static final SwordMesh MUSASHI = new SwordMesh("katana");
     public static final SwordMesh OKITA = new SwordMesh("katana_okita");
     public static final SwordMesh HARUTA = new SwordMesh("katana_haruta");
+    public static final SwordMesh RENGOKU = new SwordMesh("katana", "katana_rengoku");
 
     private static final float[] EMPTY = new float[0];
 
@@ -30,8 +31,12 @@ public final class SwordMesh {
     private boolean loaded;
 
     private SwordMesh(String name) {
-        this.file = new ResourceLocation(YourBound.MODID, "mesh/" + name + ".bin");
-        this.texture = new ResourceLocation(YourBound.MODID, "textures/entity/" + name + ".png");
+        this(name, name);
+    }
+
+    private SwordMesh(String meshName, String textureName) {
+        this.file = new ResourceLocation(YourBound.MODID, "mesh/" + meshName + ".bin");
+        this.texture = new ResourceLocation(YourBound.MODID, "textures/entity/" + textureName + ".png");
     }
 
     public ResourceLocation texture() {
