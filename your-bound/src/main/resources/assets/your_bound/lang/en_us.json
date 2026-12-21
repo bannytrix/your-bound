@@ -67,5 +67,6 @@
   "power.your_bound.rengoku.1": "1st Form: Unknowing Fire",
   "power.your_bound.rengoku.1.desc": "Straight dash and a flaming horizontal slash.",
   "power.your_bound.rengoku.2": "5th Form: Flame Tiger",
-  "power.your_bound.rengoku.2.desc": "Charge with several slashes and a cone of fire."
+  "power.your_bound.rengoku.2.desc": "Charge with several slashes and a cone of fire.",
+  "tooltip.your_bound.rengoku_fire": "Each hit adds +2 s of fire to the target."
 }

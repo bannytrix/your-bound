@@ -67,5 +67,6 @@
   "power.your_bound.rengoku.1": "1ª Forma: Fogo Desconhecido",
   "power.your_bound.rengoku.1.desc": "Avanço em linha reta e corte horizontal em chamas.",
   "power.your_bound.rengoku.2": "5ª Forma: Tigre de Chamas",
-  "power.your_bound.rengoku.2.desc": "Investida com vários cortes e um cone de fogo."
+  "power.your_bound.rengoku.2.desc": "Investida com vários cortes e um cone de fogo.",
+  "tooltip.your_bound.rengoku_fire": "Cada golpe soma +2 s de chamas no alvo."
 }

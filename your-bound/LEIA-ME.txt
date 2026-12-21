@@ -1,4 +1,4 @@
-YOUR BOUND 0.6.0  -  Forge 1.20.1 (47.x)  -  Java 17
+YOUR BOUND 0.6.1  -  Forge 1.20.1 (47.x)  -  Java 17
 =====================================================
 Conteudo: Miyamoto Musashi (mob/boss) com katana propria, barra de vida vermelha
 com degrade preto, ataques corpo a corpo e cortes a distancia.
@@ -9,7 +9,7 @@ JEITO 1 - No seu PC (Windows)
   1. Extraia esta pasta.
   2. De dois cliques em  build.bat   (precisa de internet na primeira vez;
      ele baixa Gradle, Forge e, se faltar, o Java 17 instalado (o build.bat te guia)).
-  3. O arquivo fica em  build\libs\your-bound-forge-1.20.1-0.6.0.jar
+  3. O arquivo fica em  build\libs\your-bound-forge-1.20.1-0.6.1.jar
   4. Copie para a pasta .minecraft\mods (Forge 1.20.1).
 
 JEITO 2 - Sem instalar nada (GitHub)
@@ -105,11 +105,11 @@ KATANAS DOS CHEFES (novo na 0.6.0)
   As duas teclas aparecem em Opcoes > Controles > "Your Bound" e podem ser trocadas.
   Dica: com ESCUDO na mao esquerda, o botao direito levanta o escudo (o poder nao dispara);
   se quiser usar os dois, mude a tecla do poder para outra (ex.: G ou um botao lateral do mouse).
-  Musashi : 1 Onda de Corte (recarga 4s)       | 2 Iaijutsu (7s)
-  Okita   : 1 Sandan-zuki (3s)                 | 2 Shukuchi (5s; teleporta atras do alvo)
-  Haruta  : 1 Arremesso da Espada (6s)         | 2 Quebra-Queixo (40s; uppercut + Queixo Quebrado)
-  Rengoku : 1 1a Forma Fogo Desconhecido (3,5s)| 2 5a Forma Tigre de Chamas (8s)
-  Dano base 7 (como espada de diamante). Passam no encantamento e no reparo normais.
+  Musashi : dano 11, velocidade 0,7 | 1 Onda de Corte 17 (4s)        | 2 Iaijutsu 20 (7s)
+  Okita   : dano 6,  velocidade 2,3 | 1 Sandan-zuki 3x7 (3s)           | 2 Shukuchi 14 (5s)
+  Haruta  : dano 7,  velocidade 1,5 | 1 Arremesso da Espada (6s)       | 2 Quebra-Queixo 26 (43s)
+  Rengoku : dano 8,  velocidade 1,1, cada golpe +2s de chamas (max 30s)
+            | 1 Fogo Desconhecido 18 (3,5s) | 2 Tigre de Chamas 3x8 (8s)
 
 ARQUIVOS PRINCIPAIS
 -------------------

@@ -2,6 +2,7 @@ package com.yourbound.item;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
@@ -20,8 +21,38 @@ public class KatanaItem extends SwordItem {
     public final Kind kind;
 
     public KatanaItem(Kind kind, Item.Properties props) {
-        super(Tiers.DIAMOND, 3, -2.2F, props);
+        super(Tiers.DIAMOND, damageModifier(kind), speedModifier(kind), props);
         this.kind = kind;
+    }
+
+    // dano total = 1 (base) + 3 (diamante) + modificador   |   velocidade total = 4 + modificador
+    private static int damageModifier(Kind kind) {
+        return switch (kind) {
+            case MUSASHI -> 7;   // 11 de dano
+            case OKITA -> 2;     // 6
+            case HARUTA -> 3;    // 7
+            case RENGOKU -> 4;   // 8
+        };
+    }
+
+    private static float speedModifier(Kind kind) {
+        return switch (kind) {
+            case MUSASHI -> -3.3F;   // 0,7
+            case OKITA -> -1.7F;     // 2,3
+            case HARUTA -> -2.5F;    // 1,5
+            case RENGOKU -> -2.9F;   // 1,1
+        };
+    }
+
+    /** Rengoku: cada golpe soma +2 segundos de chamas no alvo (maximo 30 s). */
+    @Override
+    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+        boolean r = super.hurtEnemy(stack, target, attacker);
+        if (this.kind == Kind.RENGOKU) {
+            int secs = Math.min(30, target.getRemainingFireTicks() / 20 + 2);
+            target.setSecondsOnFire(secs);
+        }
+        return r;
     }
 
     public String id() {
@@ -47,6 +78,9 @@ public class KatanaItem extends SwordItem {
                     .withStyle(on ? ChatFormatting.GOLD : ChatFormatting.GRAY));
             tooltip.add(Component.literal("    ").append(Component.translatable(key + ".desc"))
                     .withStyle(ChatFormatting.DARK_GRAY));
+        }
+        if (this.kind == Kind.RENGOKU) {
+            tooltip.add(Component.translatable("tooltip.your_bound.rengoku_fire").withStyle(ChatFormatting.RED));
         }
         tooltip.add(Component.translatable("tooltip.your_bound.keys").withStyle(ChatFormatting.BLUE));
     }

@@ -82,7 +82,7 @@ public final class KatanaPowers {
     /** Poder 1: Onda de Corte - meia-lua vertical que avanca 18 blocos. */
     private static int musashiWave(ServerPlayer p) {
         sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 1.6F, 0.7F);
-        wave(p, fwd(p), 90.0D, 18, 1.0D, 11.0F, 1.7D, 0.5D, 1.3D, 0, WHITE);
+        wave(p, fwd(p), 90.0D, 18, 1.0D, 17.0F, 1.7D, 0.5D, 1.3D, 0, WHITE);
         return 80;
     }
 
@@ -90,8 +90,8 @@ public final class KatanaPowers {
     private static int musashiIai(ServerPlayer p) {
         Vec3 dir = fwd(p);
         sound(p, SoundEvents.PLAYER_ATTACK_STRONG, 1.5F, 0.6F);
-        dash(p, dir, 1.9D, 6, 14.0F, 0, WHITE);
-        finishSlash(p, dir, 6, 14.0F, 0, WHITE);
+        dash(p, dir, 1.9D, 6, 20.0F, 0, WHITE);
+        finishSlash(p, dir, 6, 20.0F, 0, WHITE);
         return 140;
     }
 
@@ -112,7 +112,7 @@ public final class KatanaPowers {
                 level.sendParticles(ParticleTypes.CRIT, p.getX() + dir.x * 3.0D, p.getY() + 1.2D, p.getZ() + dir.z * 3.0D,
                         6, 0.2D, 0.2D, 0.2D, 0.2D);
                 sound(p, SoundEvents.PLAYER_ATTACK_STRONG, 1.2F, 1.5F);
-                coneHit(p, dir, 4.6D, 0.8D, 6.0F, 0.4D, 0, false, BLUE);
+                coneHit(p, dir, 4.6D, 0.8D, 7.0F, 0.15D, 0, false, BLUE, true);
             });
         }
         return 60;
@@ -149,7 +149,7 @@ public final class KatanaPowers {
                     float yaw = (float) (Mth.atan2(face.z, face.x) * (180.0D / Math.PI)) - 90.0F;
                     p.teleportTo(level, dest.x, dest.y, dest.z, yaw, p.getXRot());
                     afterimage(level, from, dest);
-                    best.hurt(p.damageSources().playerAttack(p), 12.0F);
+                    best.hurt(p.damageSources().playerAttack(p), 14.0F);
                     level.sendParticles(ParticleTypes.CRIT, best.getX(), best.getY() + best.getBbHeight() * 0.6D, best.getZ(),
                             16, 0.4D, 0.4D, 0.4D, 0.4D);
                     level.sendParticles(ParticleTypes.SWEEP_ATTACK, best.getX(), best.getY() + 1.0D, best.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
@@ -242,7 +242,7 @@ public final class KatanaPowers {
             p.displayClientMessage(Component.translatable("power.your_bound.no_target"), true);
             return 20;
         }
-        float dmg = 16.0F;
+        float dmg = 26.0F;
         if (best instanceof Player) {
             dmg = Math.min(dmg, Math.max(0.0F, best.getHealth() - 1.0F));
         }
@@ -259,7 +259,7 @@ public final class KatanaPowers {
         level.sendParticles(ParticleTypes.CRIT, best.getX(), best.getY() + 1.6D, best.getZ(), 40, 0.6D, 0.8D, 0.6D, 0.5D);
         level.sendParticles(PURPLE, best.getX(), best.getY() + 1.2D, best.getZ(), 40, 0.7D, 1.0D, 0.7D, 0.0D);
         sound(p, SoundEvents.WARDEN_ATTACK_IMPACT, 1.8F, 1.0F);
-        return 800;
+        return 860;
     }
 
     // ------------------------------------------------------------------ RENGOKU
@@ -268,15 +268,15 @@ public final class KatanaPowers {
     private static int rengokuDash(ServerPlayer p) {
         Vec3 dir = fwd(p);
         sound(p, SoundEvents.BLAZE_SHOOT, 1.6F, 0.8F);
-        dash(p, dir, 1.8D, 6, 12.0F, 5, ParticleTypes.FLAME);
-        finishSlash(p, dir, 6, 12.0F, 5, ORANGE);
+        dash(p, dir, 1.8D, 6, 18.0F, 5, ParticleTypes.FLAME);
+        finishSlash(p, dir, 6, 18.0F, 5, ORANGE);
         return 70;
     }
 
     /** Poder 2: 5a Forma, Tigre de Chamas - investida com varios cortes e um cone de fogo. */
     private static int rengokuTiger(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
-        for (int d : new int[]{1, 4, 7, 10}) {
+        for (int d : new int[]{1, 5, 9}) {
             TaskScheduler.later(level, d, () -> {
                 if (!p.isAlive()) {
                     return;
@@ -294,9 +294,9 @@ public final class KatanaPowers {
                         level.sendParticles(ORANGE, pt.x, pt.y, pt.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
                     }
                 }
-                arc(level, p.position().add(0.0D, 1.0D, 0.0D).add(dir.scale(0.4D)), dir, (d % 2 == 0) ? -35.0D : 35.0D, 2.8D, 150.0D, 14, ORANGE);
+                arc(level, p.position().add(0.0D, 1.0D, 0.0D).add(dir.scale(0.4D)), dir, (d == 5) ? -35.0D : 35.0D, 2.8D, 150.0D, 14, ORANGE);
                 sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 1.3F, 0.7F);
-                coneHit(p, dir, 5.0D, 0.3D, 7.0F, 0.5D, 5, false, ORANGE);
+                coneHit(p, dir, 5.0D, 0.3D, 8.0F, 0.2D, 5, false, ORANGE, true);
             });
         }
         return 160;
@@ -347,6 +347,12 @@ public final class KatanaPowers {
     /** Golpe em cone na frente do jogador. */
     private static int coneHit(ServerPlayer p, Vec3 dir, double reach, double minDot, float dmg, double knock,
                                int fireSecs, boolean launch, ParticleOptions fx) {
+        return coneHit(p, dir, reach, minDot, dmg, knock, fireSecs, launch, fx, false);
+    }
+
+    /** resetIFrames = true: zera a invulnerabilidade do alvo para que TODOS os golpes de um combo causem dano. */
+    private static int coneHit(ServerPlayer p, Vec3 dir, double reach, double minDot, float dmg, double knock,
+                               int fireSecs, boolean launch, ParticleOptions fx, boolean resetIFrames) {
         ServerLevel level = p.serverLevel();
         AABB box = p.getBoundingBox().inflate(reach, 1.5D, reach);
         int n = 0;
@@ -359,6 +365,9 @@ public final class KatanaPowers {
             }
             if (len > 1.0E-4D && (dx * dir.x + dz * dir.z) / len < minDot) {
                 continue;
+            }
+            if (resetIFrames) {
+                e.invulnerableTime = 0;
             }
             if (e.hurt(p.damageSources().playerAttack(p), dmg)) {
                 n++;
