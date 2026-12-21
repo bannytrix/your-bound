@@ -63,6 +63,15 @@
           "weight": 2
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "your_bound:katana_okita"
+        }
+      ]
     }
   ]
 }

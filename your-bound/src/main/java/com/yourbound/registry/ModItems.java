@@ -1,7 +1,9 @@
 package com.yourbound.registry;
 
 import com.yourbound.YourBound;
+import com.yourbound.item.KatanaItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -22,4 +24,13 @@ public class ModItems {
 
     public static final RegistryObject<Item> RENGOKU_SPAWN_EGG = ITEMS.register("rengoku_kyojuro_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.RENGOKU, 0xE0581A, 0xFFD27A, new Item.Properties()));
+
+    public static final RegistryObject<Item> KATANA_MUSASHI = ITEMS.register("katana_musashi",
+            () -> new KatanaItem(KatanaItem.Kind.MUSASHI, new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> KATANA_OKITA = ITEMS.register("katana_okita",
+            () -> new KatanaItem(KatanaItem.Kind.OKITA, new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> KATANA_HARUTA = ITEMS.register("katana_haruta",
+            () -> new KatanaItem(KatanaItem.Kind.HARUTA, new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> KATANA_RENGOKU = ITEMS.register("katana_rengoku",
+            () -> new KatanaItem(KatanaItem.Kind.RENGOKU, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
 }
