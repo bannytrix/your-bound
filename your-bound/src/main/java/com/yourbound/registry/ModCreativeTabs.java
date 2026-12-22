@@ -21,6 +21,7 @@ public class ModCreativeTabs {
                         output.accept(ModItems.KATANA_OKITA.get());
                         output.accept(ModItems.KATANA_HARUTA.get());
                         output.accept(ModItems.KATANA_RENGOKU.get());
+                        output.accept(ModItems.KATANA_GUTS.get());
                     })
                     .build());
 }

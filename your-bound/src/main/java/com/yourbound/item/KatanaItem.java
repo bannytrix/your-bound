@@ -16,7 +16,7 @@ import java.util.Locale;
 
 /** Katana de um dos chefes. Tem 2 poderes: R troca o poder, o botao de poder (padrao: botao direito) solta. */
 public class KatanaItem extends SwordItem {
-    public enum Kind { MUSASHI, OKITA, HARUTA, RENGOKU }
+    public enum Kind { MUSASHI, OKITA, HARUTA, RENGOKU, GUTS }
 
     public final Kind kind;
 
@@ -32,6 +32,7 @@ public class KatanaItem extends SwordItem {
             case OKITA -> 2;     // 6
             case HARUTA -> 3;    // 7
             case RENGOKU -> 4;   // 8
+            case GUTS -> 17;     // 21
         };
     }
 
@@ -41,6 +42,7 @@ public class KatanaItem extends SwordItem {
             case OKITA -> -1.7F;     // 2,3
             case HARUTA -> -2.5F;    // 1,5
             case RENGOKU -> -2.9F;   // 1,1
+            case GUTS -> -3.6F;      // 0,4
         };
     }
 
@@ -81,6 +83,9 @@ public class KatanaItem extends SwordItem {
         }
         if (this.kind == Kind.RENGOKU) {
             tooltip.add(Component.translatable("tooltip.your_bound.rengoku_fire").withStyle(ChatFormatting.RED));
+        }
+        if (this.kind == Kind.GUTS) {
+            tooltip.add(Component.translatable("tooltip.your_bound.berserk").withStyle(ChatFormatting.DARK_RED));
         }
         tooltip.add(Component.translatable("tooltip.your_bound.keys").withStyle(ChatFormatting.BLUE));
     }

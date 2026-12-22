@@ -1,6 +1,7 @@
 package com.yourbound.ritual;
 
 import com.yourbound.YourBound;
+import com.yourbound.entity.GutsEntity;
 import com.yourbound.entity.HarutaEntity;
 import com.yourbound.entity.MusashiEntity;
 import com.yourbound.entity.OkitaEntity;
@@ -44,7 +45,7 @@ import java.util.UUID;
  */
 @Mod.EventBusSubscriber(modid = YourBound.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class RitualManager {
-    public enum Type { MUSASHI, OKITA, HARUTA, RENGOKU }
+    public enum Type { MUSASHI, OKITA, HARUTA, RENGOKU, GUTS }
 
     private static final class Ritual {
         final ServerLevel level;
@@ -108,6 +109,7 @@ public final class RitualManager {
             case OKITA -> !level.getEntitiesOfClass(OkitaEntity.class, box, e -> e.isAlive()).isEmpty();
             case HARUTA -> !level.getEntitiesOfClass(HarutaEntity.class, box, e -> e.isAlive()).isEmpty();
             case RENGOKU -> !level.getEntitiesOfClass(RengokuEntity.class, box, e -> e.isAlive()).isEmpty();
+            case GUTS -> !level.getEntitiesOfClass(GutsEntity.class, box, e -> e.isAlive()).isEmpty();
         };
     }
 
@@ -177,6 +179,10 @@ public final class RitualManager {
             case RENGOKU -> {
                 rengokuFx(r, t);
                 total = 56;
+            }
+            case GUTS -> {
+                gutsFx(r, t);
+                total = 72;
             }
             default -> {
                 harutaFx(r, t);
@@ -299,6 +305,39 @@ public final class RitualManager {
         }
     }
 
+    /** Sacrificio: um circulo vermelho, bruma escura, um raio sem trovao e o Guts surge pisando no chao. */
+    private static void gutsFx(Ritual r, int t) {
+        ServerLevel l = r.level;
+        double rad = 3.2D - t * 0.02D;
+        for (int i = 0; i < 24; i++) {
+            double ang = t * 0.12D + i * Math.PI * 2.0D / 24.0D;
+            l.sendParticles(DUST_RED, r.pos.x + Math.cos(ang) * rad, r.pos.y + 0.1D, r.pos.z + Math.sin(ang) * rad, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
+        if (t % 2 == 0) {
+            l.sendParticles(ParticleTypes.SOUL, r.pos.x, r.pos.y + 0.2D, r.pos.z, 2, 1.4D, 0.3D, 1.4D, 0.02D);
+            l.sendParticles(ParticleTypes.LARGE_SMOKE, r.pos.x, r.pos.y + 0.3D, r.pos.z, 3, 1.8D, 0.2D, 1.8D, 0.01D);
+        }
+        if (t >= 20) {
+            l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, r.pos.x, r.pos.y + (t - 20) * 0.08D, r.pos.z, 2, 0.5D, 0.1D, 0.5D, 0.01D);
+        }
+        if (t == 0) {
+            sound(r, SoundEvents.WARDEN_EMERGE, 1.6F, 0.8F);
+        }
+        if (t == 48) {
+            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(l);
+            if (bolt != null) {
+                bolt.moveTo(r.pos);
+                bolt.setVisualOnly(true);
+                l.addFreshEntity(bolt);
+            }
+        }
+        if (t == 68) {
+            l.sendParticles(ParticleTypes.EXPLOSION, r.pos.x, r.pos.y + 0.6D, r.pos.z, 3, 1.0D, 0.3D, 1.0D, 0.0D);
+            l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, r.pos.x, r.pos.y + 0.5D, r.pos.z, 20, 1.5D, 0.3D, 1.5D, 0.05D);
+            sound(r, SoundEvents.ANVIL_LAND, 1.8F, 0.5F);
+        }
+    }
+
     private static void harutaFx(Ritual r, int t) {
         ServerLevel l = r.level;
         for (int k = 0; k < 3; k++) {
@@ -340,6 +379,14 @@ public final class RitualManager {
             }
             case OKITA -> {
                 OkitaEntity e = ModEntities.OKITA.get().create(l);
+                if (e != null) {
+                    place(e, r, p);
+                    e.startIntro();
+                    l.addFreshEntity(e);
+                }
+            }
+            case GUTS -> {
+                GutsEntity e = ModEntities.GUTS.get().create(l);
                 if (e != null) {
                     place(e, r, p);
                     e.startIntro();

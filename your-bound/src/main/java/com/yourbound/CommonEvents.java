@@ -3,6 +3,8 @@ package com.yourbound;
 import com.yourbound.entity.HarutaEntity;
 import com.yourbound.entity.LivingSwordEntity;
 import com.yourbound.registry.ModEffects;
+import com.yourbound.item.GutsBerserk;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -15,6 +17,9 @@ public class CommonEvents {
     @SubscribeEvent
     public static void onHurt(LivingHurtEvent event) {
         LivingEntity victim = event.getEntity();
+        if (victim instanceof ServerPlayer sp && GutsBerserk.isActive(sp)) {
+            event.setAmount(event.getAmount() * GutsBerserk.reduction(event.getSource()));
+        }
         if (!victim.hasEffect(ModEffects.JAW_BROKEN.get())) {
             return;
         }

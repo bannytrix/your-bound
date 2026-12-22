@@ -22,11 +22,13 @@ public class BossBarHandler {
     private static final String OKITA_KEY = "entity.your_bound.okita_souji";
     private static final String HARUTA_KEY = "entity.your_bound.haruta_shigemo";
     private static final String RENGOKU_KEY = "entity.your_bound.rengoku_kyojuro";
+    private static final String GUTS_KEY = "entity.your_bound.guts";
 
     // cores: {fundo, moldura, topo(preto), meio, base, nome}
     private static final int[] MUSASHI_COLORS = {0xFF120505, 0xFF4A0E0E, 0xFF0B0000, 0xFF8E0D0D, 0xFFE02424, 0xFFEADADA};
     private static final int[] OKITA_COLORS = {0xFF050A12, 0xFF0E2A4A, 0xFF00060B, 0xFF1B5FA8, 0xFF6FC3FF, 0xFFE6F3FF};
     private static final int[] RENGOKU_COLORS = {0xFF120800, 0xFF5A2400, 0xFF0B0300, 0xFFC24A00, 0xFFFFB347, 0xFFFFEBD0};
+    private static final int[] GUTS_COLORS = {0xFF080808, 0xFF3A3A3A, 0xFF000000, 0xFF4A1212, 0xFFB81818, 0xFFE8E0E0};
     private static final int[] HARUTA_COLORS = {0xFF0A0510, 0xFF3A1A5A, 0xFF050008, 0xFF6A25B0, 0xFFB86BFF, 0xFFF0E0FF};
 
     private static int theme(LerpingBossEvent bar) {
@@ -43,6 +45,9 @@ public class BossBarHandler {
             if (RENGOKU_KEY.equals(tc.getKey())) {
                 return 4;
             }
+            if (GUTS_KEY.equals(tc.getKey())) {
+                return 5;
+            }
         }
         return 0;
     }
@@ -55,8 +60,8 @@ public class BossBarHandler {
             return;
         }
         event.setCanceled(true);
-        int[] c = th == 1 ? MUSASHI_COLORS : (th == 2 ? OKITA_COLORS : (th == 3 ? HARUTA_COLORS : RENGOKU_COLORS));
-        float mark = (th == 1 || th == 4) ? 0.5F : (th == 2 ? 0.4F : -1.0F);
+        int[] c = th == 1 ? MUSASHI_COLORS : (th == 2 ? OKITA_COLORS : (th == 3 ? HARUTA_COLORS : (th == 4 ? RENGOKU_COLORS : GUTS_COLORS)));
+        float mark = (th == 1 || th == 4 || th == 5) ? 0.5F : (th == 2 ? 0.4F : -1.0F);
 
         Minecraft mc = Minecraft.getInstance();
         GuiGraphics g = event.getGuiGraphics();

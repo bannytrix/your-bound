@@ -25,6 +25,12 @@ public class ModItems {
     public static final RegistryObject<Item> RENGOKU_SPAWN_EGG = ITEMS.register("rengoku_kyojuro_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.RENGOKU, 0xE0581A, 0xFFD27A, new Item.Properties()));
 
+    public static final RegistryObject<Item> GUTS_SPAWN_EGG = ITEMS.register("guts_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntities.GUTS, 0x14110F, 0x9A1212, new Item.Properties()));
+
+    public static final RegistryObject<Item> KATANA_GUTS = ITEMS.register("katana_guts",
+            () -> new KatanaItem(KatanaItem.Kind.GUTS, new Item.Properties().rarity(Rarity.EPIC)));
+
     public static final RegistryObject<Item> KATANA_MUSASHI = ITEMS.register("katana_musashi",
             () -> new KatanaItem(KatanaItem.Kind.MUSASHI, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> KATANA_OKITA = ITEMS.register("katana_okita",

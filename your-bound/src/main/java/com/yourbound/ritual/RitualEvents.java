@@ -6,6 +6,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -16,6 +20,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.brewing.PlayerBrewedPotionEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -100,6 +105,21 @@ public class RitualEvents {
         if (st.hasProperty(BlockStateProperties.LIT) && st.getValue(BlockStateProperties.LIT)
                 && st.hasProperty(BlockStateProperties.WATERLOGGED) && !st.getValue(BlockStateProperties.WATERLOGGED)) {
             RitualManager.start(p, RitualManager.Type.RENGOKU);
+        }
+    }
+
+    /** Guts: matar um mob "encantado" (em modo amor, depois de ganhar comida) ou domado, de qualquer mod. */
+    @SubscribeEvent
+    public static void onSacrifice(LivingDeathEvent event) {
+        if (!(event.getSource().getEntity() instanceof ServerPlayer killer)) {
+            return;
+        }
+        LivingEntity v = event.getEntity();
+        boolean charmed = (v instanceof Animal a && a.isInLove())
+                || (v instanceof TamableAnimal t && t.isTame())
+                || (v instanceof AbstractHorse h && h.isTamed());
+        if (charmed) {
+            RitualManager.start(killer, RitualManager.Type.GUTS);
         }
     }
 

@@ -34,6 +34,7 @@ import java.util.UUID;
 public final class KatanaPowers {
     public static final int ACTION_USE = 0;
     public static final int ACTION_SWITCH = 1;
+    public static final int ACTION_BERSERK = 2;
 
     private static final Vec3 UP = new Vec3(0.0D, 1.0D, 0.0D);
     private static final DustParticleOptions WHITE = new DustParticleOptions(new Vector3f(0.92F, 0.96F, 1.0F), 1.5F);
@@ -48,11 +49,14 @@ public final class KatanaPowers {
         if (!(stack.getItem() instanceof KatanaItem k)) {
             return;
         }
-        if (action == ACTION_SWITCH) {
+        if (action == ACTION_BERSERK) {
+            GutsBerserk.activate(p);
+        } else if (action == ACTION_SWITCH) {
             int np = 1 - KatanaItem.getPower(stack);
             KatanaItem.setPower(stack, np);
+            String suffix = (k.kind == KatanaItem.Kind.GUTS && GutsBerserk.isActive(p)) ? ".berserk" : "";
             p.displayClientMessage(Component.translatable("power.your_bound.selected",
-                    Component.translatable("power.your_bound." + k.id() + "." + (np + 1))), true);
+                    Component.translatable("power.your_bound." + k.id() + "." + (np + 1) + suffix)), true);
             p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_IRON, SoundSource.PLAYERS, 0.8F, 1.6F);
         } else if (action == ACTION_USE) {
             use(p, stack, k, KatanaItem.getPower(stack));
@@ -69,6 +73,7 @@ public final class KatanaPowers {
             case OKITA -> power == 0 ? okitaThrusts(p) : okitaShukuchi(p);
             case HARUTA -> power == 0 ? harutaThrow(p) : harutaJaw(p);
             case RENGOKU -> power == 0 ? rengokuDash(p) : rengokuTiger(p);
+            case GUTS -> power == 0 ? gutsSmash(p) : gutsSweep(p);
         };
         if (cd <= 0) {
             return;
@@ -300,6 +305,102 @@ public final class KatanaPowers {
             });
         }
         return 160;
+    }
+
+    // ------------------------------------------------------------------ GUTS
+
+    /** Poder 1: Golpe do Mata-Dragao (Berserk: Golpe Berserker, bem maior). */
+    private static int gutsSmash(ServerPlayer p) {
+        boolean b = GutsBerserk.isActive(p);
+        ServerLevel level = p.serverLevel();
+        sound(p, SoundEvents.ARMOR_EQUIP_IRON, 1.4F, 0.5F);
+        TaskScheduler.later(level, 6, () -> {
+            if (!p.isAlive()) {
+                return;
+            }
+            Vec3 d = fwd(p);
+            Vec3 impact = p.position().add(d.scale(b ? 4.0D : 3.2D));
+            double r = b ? 7.0D : 4.5D;
+            groundHit(p, impact, r, b ? 36.0F : 24.0F, 1.8D);
+            arc(level, p.position().add(0.0D, 1.1D, 0.0D), d, 90.0D, 3.0D, 150.0D, 14, b ? ORANGE : WHITE);
+            level.sendParticles(ParticleTypes.EXPLOSION, impact.x, impact.y + 0.5D, impact.z, b ? 4 : 2, r * 0.3D, 0.3D, r * 0.3D, 0.0D);
+            sound(p, SoundEvents.GENERIC_EXPLODE, 1.6F, 0.7F);
+            if (b) {
+                for (int ring = 1; ring <= 3; ring++) {
+                    final int rr = ring;
+                    TaskScheduler.later(level, rr * 2, () -> {
+                        for (int i = 0; i < 28; i++) {
+                            double ang = Math.PI * 2.0D * i / 28.0D;
+                            level.sendParticles(ORANGE, impact.x + Math.cos(ang) * rr * 2.4D, impact.y + 0.2D,
+                                    impact.z + Math.sin(ang) * rr * 2.4D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                        }
+                    });
+                }
+            }
+        });
+        return b ? 70 : 100;
+    }
+
+    /** Poder 2: Varredura Titanica (Berserk: Ciclone Berserker, 4 giros). */
+    private static int gutsSweep(ServerPlayer p) {
+        boolean b = GutsBerserk.isActive(p);
+        ServerLevel level = p.serverLevel();
+        sound(p, SoundEvents.ARMOR_EQUIP_IRON, 1.4F, 0.5F);
+        if (!b) {
+            TaskScheduler.later(level, 6, () -> {
+                if (!p.isAlive()) {
+                    return;
+                }
+                Vec3 d = fwd(p);
+                arc(level, p.position().add(0.0D, 1.0D, 0.0D), d, 0.0D, 4.8D, 180.0D, 26, WHITE);
+                arc(level, p.position().add(0.0D, 1.6D, 0.0D), d, 0.0D, 3.2D, 180.0D, 18, WHITE);
+                level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX() + d.x * 3.0D, p.getY() + 1.2D, p.getZ() + d.z * 3.0D, 3, 1.0D, 0.2D, 1.0D, 0.0D);
+                sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 1.8F, 0.5F);
+                coneHit(p, d, 6.0D, 0.0D, 20.0F, 1.6D, 0, false, WHITE);
+            });
+            return 120;
+        }
+        for (int d : new int[]{2, 6, 10, 14}) {
+            TaskScheduler.later(level, d, () -> {
+                if (!p.isAlive()) {
+                    return;
+                }
+                Vec3 f = fwd(p);
+                arc(level, p.position().add(0.0D, 1.0D, 0.0D), f, 0.0D, 6.0D, 330.0D, 40, ORANGE);
+                arc(level, p.position().add(0.0D, 1.7D, 0.0D), f, 0.0D, 4.2D, 330.0D, 30, WHITE);
+                sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 1.8F, 0.6F);
+                coneHit(p, f, 6.5D, -2.0D, 14.0F, 0.3D, 0, false, ORANGE, true);
+            });
+        }
+        return 80;
+    }
+
+    /** Golpe em area no chao (detritos, dano e lancamento). */
+    private static void groundHit(ServerPlayer p, Vec3 center, double radius, float dmg, double knock) {
+        ServerLevel level = p.serverLevel();
+        net.minecraft.world.level.block.state.BlockState bs = level.getBlockState(BlockPos.containing(center).below());
+        if (bs.isAir()) {
+            bs = net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState();
+        }
+        level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, bs), center.x, center.y + 0.4D, center.z,
+                (int) (radius * 14), radius * 0.5D, 0.3D, radius * 0.5D, 0.3D);
+        AABB box = new AABB(center.x - radius, center.y - 2.0D, center.z - radius, center.x + radius, center.y + 3.0D, center.z + radius);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, x -> valid(p, x))) {
+            double dx = e.getX() - center.x;
+            double dz = e.getZ() - center.z;
+            if (Math.sqrt(dx * dx + dz * dz) - e.getBbWidth() * 0.5D > radius) {
+                continue;
+            }
+            if (e.hurt(p.damageSources().playerAttack(p), dmg)) {
+                double ex = e.getX() - p.getX();
+                double ez = e.getZ() - p.getZ();
+                double len = Math.max(Math.sqrt(ex * ex + ez * ez), 0.001D);
+                e.knockback(knock, -ex / len, -ez / len);
+                e.setDeltaMovement(e.getDeltaMovement().add(0.0D, 0.55D, 0.0D));
+                e.hurtMarked = true;
+                level.sendParticles(ParticleTypes.CRIT, e.getX(), e.getY() + e.getBbHeight() * 0.6D, e.getZ(), 14, 0.4D, 0.4D, 0.4D, 0.4D);
+            }
+        }
     }
 
     // ------------------------------------------------------------------ ferramentas

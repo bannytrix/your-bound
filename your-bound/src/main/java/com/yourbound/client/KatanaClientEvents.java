@@ -18,6 +18,7 @@ import org.lwjgl.glfw.GLFW;
 public class KatanaClientEvents {
     private static boolean powerWasDown = false;
     private static boolean switchWasDown = false;
+    private static boolean berserkWasDown = false;
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
@@ -30,10 +31,14 @@ public class KatanaClientEvents {
         while (KatanaKeys.SWITCH.consumeClick()) {
             // idem
         }
+        while (KatanaKeys.BERSERK.consumeClick()) {
+            // idem
+        }
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) {
             powerWasDown = false;
             switchWasDown = false;
+            berserkWasDown = false;
             return;
         }
         boolean holding = mc.player.getMainHandItem().getItem() instanceof KatanaItem;
@@ -46,6 +51,11 @@ public class KatanaClientEvents {
         if (holding && switchDown && !switchWasDown) {
             ModNetwork.CHANNEL.sendToServer(new ActionPacket(KatanaPowers.ACTION_SWITCH));
         }
+        boolean berserkDown = KatanaKeys.BERSERK.isDown();
+        if (holding && berserkDown && !berserkWasDown) {
+            ModNetwork.CHANNEL.sendToServer(new ActionPacket(KatanaPowers.ACTION_BERSERK));
+        }
+        berserkWasDown = berserkDown;
         powerWasDown = powerDown;
         switchWasDown = switchDown;
     }

@@ -1,5 +1,6 @@
 package com.yourbound;
 
+import com.yourbound.entity.GutsEntity;
 import com.yourbound.entity.HarutaEntity;
 import com.yourbound.entity.MusashiEntity;
 import com.yourbound.entity.OkitaEntity;
@@ -41,6 +42,7 @@ public class YourBound {
         event.put(ModEntities.OKITA.get(), OkitaEntity.createAttributes().build());
         event.put(ModEntities.HARUTA.get(), HarutaEntity.createAttributes().build());
         event.put(ModEntities.RENGOKU.get(), RengokuEntity.createAttributes().build());
+        event.put(ModEntities.GUTS.get(), GutsEntity.createAttributes().build());
     }
 
     private void onCreativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -49,6 +51,7 @@ public class YourBound {
             event.accept(ModItems.OKITA_SPAWN_EGG.get());
             event.accept(ModItems.HARUTA_SPAWN_EGG.get());
             event.accept(ModItems.RENGOKU_SPAWN_EGG.get());
+            event.accept(ModItems.GUTS_SPAWN_EGG.get());
         }
     }
 }

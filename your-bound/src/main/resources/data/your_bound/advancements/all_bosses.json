@@ -47,6 +47,14 @@
           "type": "your_bound:rengoku_kyojuro"
         }
       }
+    },
+    "guts": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "your_bound:guts"
+        }
+      }
     }
   },
   "requirements": [
@@ -61,6 +69,9 @@
     ],
     [
       "rengoku"
+    ],
+    [
+      "guts"
     ]
   ],
   "rewards": {

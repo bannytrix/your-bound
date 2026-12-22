@@ -14,6 +14,7 @@ public class ClientSetup {
     public static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(KatanaKeys.POWER);
         event.register(KatanaKeys.SWITCH);
+        event.register(KatanaKeys.BERSERK);
     }
 
     @SubscribeEvent
@@ -22,6 +23,7 @@ public class ClientSetup {
         event.registerEntityRenderer(ModEntities.OKITA.get(), OkitaRenderer::new);
         event.registerEntityRenderer(ModEntities.HARUTA.get(), HarutaRenderer::new);
         event.registerEntityRenderer(ModEntities.RENGOKU.get(), RengokuRenderer::new);
+        event.registerEntityRenderer(ModEntities.GUTS.get(), GutsRenderer::new);
         event.registerEntityRenderer(ModEntities.SWORD.get(), LivingSwordRenderer::new);
     }
 }

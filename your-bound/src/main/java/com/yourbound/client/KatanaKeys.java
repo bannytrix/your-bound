@@ -15,5 +15,9 @@ public final class KatanaKeys {
     public static final KeyMapping SWITCH = new KeyMapping("key.your_bound.switch", KatanaKeyContext.INSTANCE,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY);
 
+    /** Ativar o Berserk da katana do Guts (aparece depois de matar 10 mobs com ela). */
+    public static final KeyMapping BERSERK = new KeyMapping("key.your_bound.berserk", KatanaKeyContext.INSTANCE,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, CATEGORY);
+
     private KatanaKeys() {}
 }

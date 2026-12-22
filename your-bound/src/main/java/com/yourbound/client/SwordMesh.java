@@ -21,6 +21,7 @@ public final class SwordMesh {
     public static final SwordMesh MUSASHI = new SwordMesh("katana");
     public static final SwordMesh OKITA = new SwordMesh("katana_okita");
     public static final SwordMesh HARUTA = new SwordMesh("katana_haruta");
+    public static final SwordMesh GUTS = new SwordMesh("katana_guts");
     public static final SwordMesh RENGOKU = new SwordMesh("katana", "katana_rengoku");
 
     private static final float[] EMPTY = new float[0];

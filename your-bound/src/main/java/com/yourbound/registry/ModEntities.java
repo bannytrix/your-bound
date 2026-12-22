@@ -1,6 +1,7 @@
 package com.yourbound.registry;
 
 import com.yourbound.YourBound;
+import com.yourbound.entity.GutsEntity;
 import com.yourbound.entity.HarutaEntity;
 import com.yourbound.entity.LivingSwordEntity;
 import com.yourbound.entity.MusashiEntity;
@@ -40,6 +41,12 @@ public class ModEntities {
                     .clientTrackingRange(10)
                     .fireImmune()
                     .build("rengoku_kyojuro"));
+
+    public static final RegistryObject<EntityType<GutsEntity>> GUTS = ENTITIES.register("guts",
+            () -> EntityType.Builder.of(GutsEntity::new, MobCategory.MONSTER)
+                    .sized(0.7F, 2.0F)
+                    .clientTrackingRange(10)
+                    .build("guts"));
 
     public static final RegistryObject<EntityType<LivingSwordEntity>> SWORD = ENTITIES.register("living_sword",
             () -> EntityType.Builder.<LivingSwordEntity>of(LivingSwordEntity::new, MobCategory.MISC)
