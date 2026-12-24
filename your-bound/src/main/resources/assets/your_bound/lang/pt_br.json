@@ -92,5 +92,7 @@
   "dialogue.your_bound.guts.intro2": "Sonhos, amigos... tudo vira sangue quando alguém decide trair. Vamos ver se você aguenta o peso da minha espada.",
   "dialogue.your_bound.guts.intro3": "Fui traído por quem eu mais acreditei. Não vou deixar você me trair também... nem com a sua lâmina.",
   "dialogue.your_bound.guts.armor": "Agora... a fera acordou. Eu vou arrancar cada pedaço do seu orgulho.",
-  "dialogue.your_bound.guts.parry": "Previsível."
+  "dialogue.your_bound.guts.parry": "Previsível.",
+  "effect.your_bound.berserk": "Berserk",
+  "power.your_bound.parry": "PARRY!"
 }

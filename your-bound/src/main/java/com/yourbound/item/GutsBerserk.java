@@ -10,6 +10,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
+import com.yourbound.registry.ModEffects;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -89,6 +91,7 @@ public final class GutsBerserk {
         d.putBoolean("ready", false);
         d.putInt("kills", 0);
         apply(p);
+        p.addEffect(new MobEffectInstance(ModEffects.BERSERK.get(), DURATION, 0, false, false, true));
         p.displayClientMessage(Component.translatable("power.your_bound.berserk_on"), true);
         ServerLevel level = p.serverLevel();
         level.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.PLAYERS, 1.4F, 0.6F);
@@ -107,6 +110,9 @@ public final class GutsBerserk {
         AttributeInstance armor = p.getAttribute(Attributes.ARMOR);
         if (armor != null && armor.getModifier(ARMOR_ID) == null) {
             apply(p);
+        }
+        if (!p.hasEffect(ModEffects.BERSERK.get())) {
+            p.addEffect(new MobEffectInstance(ModEffects.BERSERK.get(), t, 0, false, false, true));
         }
         if (p.tickCount % 2 == 0) {
             ServerLevel level = p.serverLevel();
@@ -144,6 +150,7 @@ public final class GutsBerserk {
     }
 
     private static void remove(ServerPlayer p) {
+        p.removeEffect(ModEffects.BERSERK.get());
         for (UUID id : new UUID[]{ARMOR_ID, TOUGH_ID, DMG_ID}) {
             for (Attribute a : new Attribute[]{Attributes.ARMOR, Attributes.ARMOR_TOUGHNESS, Attributes.ATTACK_DAMAGE}) {
                 AttributeInstance inst = p.getAttribute(a);

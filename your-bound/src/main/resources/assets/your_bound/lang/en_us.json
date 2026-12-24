@@ -92,5 +92,7 @@
   "dialogue.your_bound.guts.intro2": "Dreams, friends... it all turns to blood when someone decides to betray. Let's see if you can bear the weight of my sword.",
   "dialogue.your_bound.guts.intro3": "I was betrayed by the one I believed in most. I won't let you betray me too... not even with your blade.",
   "dialogue.your_bound.guts.armor": "Now... the beast has awakened. I'll tear out every last shred of your pride.",
-  "dialogue.your_bound.guts.parry": "Predictable."
+  "dialogue.your_bound.guts.parry": "Predictable.",
+  "effect.your_bound.berserk": "Berserk",
+  "power.your_bound.parry": "PARRY!"
 }

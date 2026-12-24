@@ -1,4 +1,4 @@
-YOUR BOUND 0.7.0  -  Forge 1.20.1 (47.x)  -  Java 17
+YOUR BOUND 0.7.1  -  Forge 1.20.1 (47.x)  -  Java 17
 =====================================================
 Conteudo: Miyamoto Musashi (mob/boss) com katana propria, barra de vida vermelha
 com degrade preto, ataques corpo a corpo e cortes a distancia.
@@ -9,7 +9,7 @@ JEITO 1 - No seu PC (Windows)
   1. Extraia esta pasta.
   2. De dois cliques em  build.bat   (precisa de internet na primeira vez;
      ele baixa Gradle, Forge e, se faltar, o Java 17 instalado (o build.bat te guia)).
-  3. O arquivo fica em  build\libs\your-bound-forge-1.20.1-0.7.0.jar
+  3. O arquivo fica em  build\libs\your-bound-forge-1.20.1-0.7.1.jar
   4. Copie para a pasta .minecraft\mods (Forge 1.20.1).
 
 JEITO 2 - Sem instalar nada (GitHub)
@@ -117,13 +117,19 @@ GUTS (novo na 0.7.0) - Espadachim Negro
   Ovo gerador / /summon your_bound:guts   |  Vida 320, lento, muito resistente (KB 90%).
   MECANICA PRINCIPAL - GUARDA/PARRY: de vez em quando ele levanta a espada na vertical (brilho de faiscas).
   Se voce o ATACAR durante essa guarda (~1 s), ele anula o golpe, te empurra e CONTRA-ATACA forte.
-  Espere a guarda baixar (ele fica vulneravel no fim) e ataque entao.
+  Espere a guarda baixar (ele fica vulneravel no fim, +25% de dano) e ataque entao.
+  Sinais da guarda: "tink" de bigorna + flash no tick 7; faiscas vermelhas durante ~0,7 s (so ai vale o parry).
+  A guarda so e frequente logo depois que voce o acerta. Flechas sao apenas desviadas (sem contra-ataque).
+  O contra-ataque do Guts causa 12 (antes 18).
+  PARRY PERFEITO SEU: levante o ESCUDO bem na hora do golpe (ate ~0,6 s antes do impacto) e o golpe FALHA:
+  aparece "PARRY!" e o Guts fica ATORDOADO por 2 s (leva +50% de dano). Recarga de 5 s.
   Golpes: Pancada (area + detritos), Varredura 180, Investida (derruba o que estiver no caminho),
   Terremoto (onda no chao). Os golpes DERRUBAM troncos e folhas (respeita a regra mobGriefing).
   Com 50% de vida veste a ARMADURA (skin nova, +12 armadura) e ganha o Canhao e o Combo triplo.
   Katana "Mata-Dragao": dano 21, velocidade 0,4, poderes 1 Golpe do Mata-Dragao (24) | 2 Varredura Titanica (20).
   BERSERK: mate 10 mobs COM a katana do Guts na mao -> aparece o aviso, aperte V (dura 30 s):
-  armadura de diamante + Protecao II em tudo, +30% de dano e poderes maiores
+  armadura de diamante + Protecao II em tudo, +30% de dano, A ARMADURA DO GUTS (capacete, peitoral, calcas
+  e botas, so visual, sem o efeito de tela do mod original) e poderes maiores
   (Golpe Berserker 36 / Ciclone Berserker 4 giros). V aparece em Controles > Your Bound.
 
 ARQUIVOS PRINCIPAIS

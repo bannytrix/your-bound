@@ -70,7 +70,8 @@ public class GutsEntity extends Monster {
     public static final int COMBO3 = 8;
     public static final int INTRO = 9;
     public static final int ARMOR_UP = 10;
-    public static final int[] DURATION = {0, 54, 56, 60, 44, 24, 62, 50, 78, 70, 60};
+    public static final int STAGGER = 11;
+    public static final int[] DURATION = {0, 54, 56, 60, 44, 24, 62, 50, 78, 70, 60, 40};
 
     private static final EntityDataAccessor<Integer> DATA_ATTACK =
             SynchedEntityData.defineId(GutsEntity.class, EntityDataSerializers.INT);
@@ -90,6 +91,8 @@ public class GutsEntity extends Monster {
     private final Set<UUID> quakeHit = new HashSet<>();
 
     private int animTicks = 0;
+    private int lastDamagedTick = -1000;
+    private int perfectCooldown = 0;
     private int cooldown = 50;
     private int lastAttack = NONE;
     private int dashPhase = 0;
@@ -159,9 +162,9 @@ public class GutsEntity extends Monster {
         return this.animTicks;
     }
 
-    /** Janela do parry: durante a guarda (ticks 6 a 24) qualquer golpe pela frente e rebatido. */
+    /** Janela do parry: so entre os ticks 8 e 22 da guarda (~0,7 s), sempre anunciada por som e flash. */
     public boolean isParryWindow() {
-        return getAttack() == GUARD && this.animTicks >= 6 && this.animTicks <= 24;
+        return getAttack() == GUARD && this.animTicks >= 8 && this.animTicks <= 22;
     }
 
     private void setArmored(boolean value) {
@@ -210,12 +213,35 @@ public class GutsEntity extends Monster {
             if (isParryWindow()) {
                 Entity src = source.getEntity() != null ? source.getEntity() : source.getDirectEntity();
                 if (src != null && inFront(src)) {
-                    parry(src);
+                    boolean projectile = source.getDirectEntity() != null && source.getDirectEntity() != source.getEntity();
+                    if (projectile) {
+                        deflect();          // flechas etc. so sao desviadas, sem contra-ataque
+                    } else {
+                        parry(src);
+                    }
                     return false;
                 }
             }
+            if (atk == GUARD && this.animTicks > 22) {
+                amount *= 1.25F;            // recuperacao da guarda: ele fica aberto
+            }
+            if (atk == STAGGER) {
+                amount *= 1.5F;             // atordoado por um PARRY perfeito do jogador
+            }
         }
-        return super.hurt(source, amount);
+        boolean hurt = super.hurt(source, amount);
+        if (hurt) {
+            this.lastDamagedTick = this.tickCount;
+        }
+        return hurt;
+    }
+
+    private void deflect() {
+        playSound(SoundEvents.SHIELD_BLOCK, 1.5F, 0.8F);
+        if (this.level() instanceof ServerLevel sl) {
+            Vec3 look = Vec3.directionFromRotation(0.0F, getYRot());
+            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX() + look.x * 1.2D, getY() + 1.4D, getZ() + look.z * 1.2D, 12, 0.4D, 0.4D, 0.4D, 0.3D);
+        }
     }
 
     private boolean inFront(Entity e) {
@@ -254,6 +280,9 @@ public class GutsEntity extends Monster {
         super.customServerAiStep();
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         ambientFx();
+        if (this.perfectCooldown > 0) {
+            this.perfectCooldown--;
+        }
 
         int atk = getAttack();
         LivingEntity target = getTarget();
@@ -384,7 +413,7 @@ public class GutsEntity extends Monster {
         if (dist <= 5.5D) {
             o.add(new int[]{SMASH, 4});
             o.add(new int[]{SWEEP, 4});
-            o.add(new int[]{GUARD, 3});
+            o.add(new int[]{GUARD, this.tickCount - this.lastDamagedTick <= 80 ? 4 : 1});
             o.add(new int[]{QUAKE, 2});
             if (a) {
                 o.add(new int[]{COMBO3, 4});
@@ -436,7 +465,28 @@ public class GutsEntity extends Monster {
             case CHARGE -> chargeAttack(t, target);
             case GUARD -> {
                 if (t == 0) playSound(SoundEvents.ARMOR_EQUIP_IRON, 1.2F, 0.5F);
-                if (t <= 12) face(target, 25.0F);
+                if (t <= 8) face(target, 25.0F);
+                if (t == 7) {
+                    playSound(SoundEvents.ANVIL_PLACE, 1.5F, 1.8F);   // "tink": a guarda comecou, NAO ataque!
+                    if (this.level() instanceof ServerLevel sl) {
+                        Vec3 look = Vec3.directionFromRotation(0.0F, getYRot());
+                        sl.sendParticles(ParticleTypes.FLASH, getX() + look.x * 1.2D, getY() + 1.5D, getZ() + look.z * 1.2D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                    }
+                }
+                if (isParryWindow() && this.level() instanceof ServerLevel sl) {
+                    Vec3 look = Vec3.directionFromRotation(0.0F, getYRot());
+                    sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX() + look.x * 1.2D, getY() + 1.4D, getZ() + look.z * 1.2D, 5, 0.5D, 0.7D, 0.5D, 0.15D);
+                    sl.sendParticles(DUST_RED, getX() + look.x * 1.0D, getY() + 1.4D, getZ() + look.z * 1.0D, 3, 0.4D, 0.7D, 0.4D, 0.0D);
+                }
+            }
+            case STAGGER -> {
+                if (t == 0) {
+                    playSound(SoundEvents.ANVIL_LAND, 1.4F, 0.6F);
+                    playSound(SoundEvents.IRON_GOLEM_HURT, 1.4F, 0.5F);
+                }
+                if (t % 4 == 0 && this.level() instanceof ServerLevel sl) {
+                    sl.sendParticles(ParticleTypes.CRIT, getX(), getY() + 2.2D, getZ(), 5, 0.4D, 0.1D, 0.4D, 0.1D);
+                }
             }
             case COUNTER -> {
                 if (t <= 3) face(target, 60.0F);
@@ -444,7 +494,7 @@ public class GutsEntity extends Monster {
                     Vec3 look = Vec3.directionFromRotation(0.0F, getYRot());
                     arc(position().add(0.0D, 1.1D, 0.0D), look, -30.0D, 3.0D, 160.0D, 14, DUST_GRAY);
                     playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.8F, 0.5F);
-                    meleeHit(4.8D, 0.0D, 18.0F, 1.8F);
+                    meleeHit(4.8D, 0.0D, 12.0F, 1.5F);
                 }
             }
             case QUAKE -> {
@@ -533,7 +583,7 @@ public class GutsEntity extends Monster {
             for (LivingEntity e : this.level().getEntitiesOfClass(LivingEntity.class, box, this::isValidVictim)) {
                 if (this.dashHit.add(e.getUUID())) {
                     impactFx(e);
-                    if (e.hurt(this.damageSources().mobAttack(this), scaled(14.0F))) {
+                    if (hitVictim(e, 14.0F)) {
                         e.knockback(1.6D, -this.dashDir.x, -this.dashDir.z);
                     }
                 }
@@ -579,7 +629,7 @@ public class GutsEntity extends Monster {
             double d = Math.sqrt(dx * dx + dz * dz);
             if (d >= r - 1.1D && d <= r + 0.5D && this.quakeHit.add(e.getUUID())) {
                 impactFx(e);
-                if (e.hurt(this.damageSources().mobAttack(this), scaled(12.0F))) {
+                if (hitVictim(e, 12.0F)) {
                     e.setDeltaMovement(e.getDeltaMovement().add(0.0D, 0.7D, 0.0D));
                     e.hurtMarked = true;
                 }
@@ -627,6 +677,35 @@ public class GutsEntity extends Monster {
     }
 
     /** Golpe pesado a frente: dano em area, detritos e derruba arvores/folhas. */
+    /** Golpe do Guts. Se o jogador acabou de levantar o escudo (PARRY perfeito), o golpe falha e o Guts ATORDOA. */
+    private boolean hitVictim(LivingEntity e, float baseDamage) {
+        if (e instanceof Player p && this.perfectCooldown <= 0 && getAttack() != STAGGER && p.isBlocking()
+                && p.getTicksUsingItem() <= 12) {
+            Vec3 view = p.getViewVector(1.0F);
+            double dx = getX() - p.getX();
+            double dz = getZ() - p.getZ();
+            if (view.x * dx + view.z * dz > 0.0D) {
+                perfectBlock(p);
+                return false;
+            }
+        }
+        return e.hurt(this.damageSources().mobAttack(this), scaled(baseDamage));
+    }
+
+    private void perfectBlock(Player p) {
+        this.perfectCooldown = 100;
+        p.displayClientMessage(Component.translatable("power.your_bound.parry"), true);
+        playSound(SoundEvents.SHIELD_BLOCK, 2.0F, 0.6F);
+        playSound(SoundEvents.ANVIL_PLACE, 1.4F, 1.2F);
+        if (this.level() instanceof ServerLevel sl) {
+            sl.sendParticles(ParticleTypes.FLASH, p.getX(), p.getY() + 1.4D, p.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            sl.sendParticles(ParticleTypes.CRIT, p.getX(), p.getY() + 1.4D, p.getZ(), 30, 0.6D, 0.6D, 0.6D, 0.5D);
+            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.getX(), p.getY() + 1.4D, p.getZ(), 20, 0.6D, 0.6D, 0.6D, 0.4D);
+        }
+        setDeltaMovement(getDeltaMovement().add(0.0D, 0.0D, 0.0D));
+        startAttack(STAGGER);
+    }
+
     private void smashImpact(double forward, double radius, float dmg, float knock, double foliageRadius) {
         Vec3 look = Vec3.directionFromRotation(0.0F, getYRot());
         Vec3 impact = position().add(look.scale(forward));
@@ -664,7 +743,7 @@ public class GutsEntity extends Monster {
                 continue;
             }
             impactFx(e);
-            if (e.hurt(this.damageSources().mobAttack(this), scaled(baseDamage))) {
+            if (hitVictim(e, baseDamage)) {
                 e.knockback(knock, Mth.sin(getYRot() * Mth.DEG_TO_RAD), -Mth.cos(getYRot() * Mth.DEG_TO_RAD));
             }
         }
@@ -679,7 +758,7 @@ public class GutsEntity extends Monster {
                 continue;
             }
             impactFx(e);
-            if (e.hurt(this.damageSources().mobAttack(this), scaled(dmg))) {
+            if (hitVictim(e, dmg)) {
                 double ex = e.getX() - getX();
                 double ez = e.getZ() - getZ();
                 double len = Math.max(Math.sqrt(ex * ex + ez * ez), 0.001D);

@@ -57,19 +57,22 @@ public class GutsModel extends PlayerModel<GutsEntity> {
     private static final Pose DOWN   = p(-15, -10, 0,   -15, 10, 0,    -70, -10, 0,   0, -8, 8);     // espada abaixada
     private static final Pose ARM    = p(-120, 40, 25,  -120, -40, -25, 50, 0, 0,     0, -24, 24);   // armadura: bracos abertos
 
-    private static final Key[][] TIMELINES = new Key[11][];
+    private static final Pose STAG   = p(-20, -8, 0,   -20, 8, 0,    -60, 0, 0,     0, -12, 12);   // atordoado: espada caida
+
+    private static final Key[][] TIMELINES = new Key[12][];
 
     static {
         TIMELINES[GutsEntity.SMASH] = new Key[]{k(0, READY), k(14, LIFT), k(23, LIFT), k(25, SMASHE), k(34, SMASHE), k(54, READY)};
         TIMELINES[GutsEntity.SWEEP] = new Key[]{k(0, READY), k(14, SWW), k(21, SWW), k(24, SWE), k(34, SWE), k(56, READY)};
         TIMELINES[GutsEntity.CHARGE] = new Key[]{k(0, READY), k(16, CHW), k(21, CHW), k(24, CHR), k(40, CHR), k(44, SMASHE), k(54, SMASHE), k(60, READY)};
-        TIMELINES[GutsEntity.GUARD] = new Key[]{k(0, READY), k(5, GUARD), k(26, GUARD), k(34, READY), k(44, READY)};
+        TIMELINES[GutsEntity.GUARD] = new Key[]{k(0, READY), k(6, GUARD), k(23, GUARD), k(30, READY), k(44, READY)};
         TIMELINES[GutsEntity.COUNTER] = new Key[]{k(0, GUARD), k(3, CNT), k(14, CNT), k(24, READY)};
         TIMELINES[GutsEntity.QUAKE] = new Key[]{k(0, READY), k(16, QUP), k(27, QUP), k(29, QSL), k(44, QSL), k(62, READY)};
         TIMELINES[GutsEntity.CANNON] = new Key[]{k(0, READY), k(8, CAN), k(28, CAN), k(36, READY), k(50, READY)};
         TIMELINES[GutsEntity.COMBO3] = new Key[]{k(0, READY), k(8, LIFT), k(16, LIFT), k(19, SMASHE), k(24, SMASHE),
                 k(28, SWW), k(32, SWW), k(35, SWE), k(40, SWE), k(46, LIFT), k(53, LIFT), k(56, SMASHE), k(66, SMASHE), k(78, READY)};
         TIMELINES[GutsEntity.INTRO] = new Key[]{k(0, DOWN), k(36, DOWN), k(44, SMASHE), k(52, READY), k(70, READY)};
+        TIMELINES[GutsEntity.STAGGER] = new Key[]{k(0, READY), k(4, STAG), k(34, STAG), k(40, READY)};
         TIMELINES[GutsEntity.ARMOR_UP] = new Key[]{k(0, READY), k(10, ARM), k(40, ARM), k(54, READY), k(60, READY)};
     }
 
